@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>일본 여행 할인쿠폰 전체 모음 | todaynyam</title>
+<style>
+  :root {
+    --bg: #f6efe4;
+    --card: #ffffff;
+    --ink: #2c2118;
+    --muted: #6c5b4b;
+    --accent: #b84a1e;
+    --btn: #5f3118;
+    --line: #e4d6c4;
+    --chip: #efe4d5;
+    --ok: #1b8a5a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+    padding: 18px 16px 48px;
+  }
+  .wrap { max-width: 480px; margin: 0 auto; }
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .topbar a { color: var(--btn); text-decoration: none; }
+  h1 { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
+  .sub { font-size: 13px; color: var(--muted); margin: 6px 0 14px; }
+  .tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    margin-bottom: 14px;
+  }
+  .tab {
+    flex: 0 0 auto;
+    padding: 8px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .tab.active { background: var(--btn); color: #fff; border-color: var(--btn); }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 12px;
+  }
+  .meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .cat { font-size: 12px; font-weight: 700; color: var(--accent); }
+  .exp {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    background: #fbece5;
+    padding: 3px 8px;
+    border-radius: 999px;
+  }
+  .title { font-size: 17px; font-weight: 800; margin-bottom: 4px; }
+  .desc { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+  .code-row { display: flex; gap: 8px; align-items: center; }
+  .code {
+    flex: 1;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 14px;
+    font-weight: 700;
+    background: #f9f4ed;
+    border: 1px dashed #d6c3ad;
+    border-radius: 10px;
+    padding: 10px 12px;
+    text-align: center;
+    word-break: break-all;
+  }
+  .copy-btn {
+    flex-shrink: 0;
+    min-height: 44px;
+    padding: 0 16px;
+    border: none;
+    border-radius: 10px;
+    background: var(--btn);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .copy-btn.done { background: var(--ok); }
+  .region-links {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .region-links a {
+    text-align: center;
+    padding: 10px;
+    border-radius: 12px;
+    background: #fff;
+    border: 1px solid var(--line);
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .note {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--chip);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-top: 16px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span>todaynyam</span>
+    <a href="https://link.inpock.co.kr/todaynyam">추천 여행 상품</a>
+  </div>
+
+  <h1>일본 여행 할인쿠폰</h1>
+  <p class="sub">쿠폰을 복사한 뒤 클룩 결제 화면에서 입력해 주세요. (2026-12-29 기준)</p>
+
+  <div class="region-links">
+    <a href="./fukuoka/">후쿠오카·큐슈 전용 보기</a>
+    <a href="./osaka/">오사카·간사이 전용 보기</a>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="filterRegion('all', this)">전체 (11)</button>
+    <button class="tab" onclick="filterRegion('common', this)">일본 공통</button>
+    <button class="tab" onclick="filterRegion('fukuoka', this)">후쿠오카·큐슈</button>
+    <button class="tab" onclick="filterRegion('osaka', this)">오사카·간사이</button>
+    <button class="tab" onclick="filterRegion('etc', this)">기타 일본</button>
+  </div>
+
+  <div class="card" data-region="common">
+    <div class="meta"><span class="cat">숙소 · 앱 전용</span><span class="exp">상시</span></div>
+    <div class="title">첫 숙소 예약 5% 할인</div>
+    <div class="desc">클룩 앱에서 숙소를 처음 예약할 때 적용돼요.</div>
+    <div class="code-row"><div class="code">HOTELONAPP</div><button class="copy-btn" onclick="copyCode('HOTELONAPP', this)">코드 복사</button></div>
+  </div>
+
+  <div class="card" data-region="common fukuoka osaka">
+    <div class="meta"><span class="cat">일본 공통 · 숙소</span><span class="exp">~12/31</span></div>
+    <div class="title">일본 호텔 7% 할인</div>
+    <div class="desc">최대 2만 원 할인 · 선착순 마감 · 타 쿠폰 중복 불가</div>
+    <div class="code-row"><div class="code">일본호텔7%할인_2612</div><button class="copy-btn" onclick="copyCode('일본호텔7%할인_2612', this)">코드 복사</button></div>
+  </div>
+
+  <div class="card" data-region="common fukuoka osaka">
+    <div class="meta"><span class="cat">일본 공통 · 입장권</span><span class="exp">~12/31</span></div>
+    <div class="title">일본 어트랙션 5% 할인</div>
+    <div class="desc">최소 금액 없음 · 최대 4천 원 · 1계정 1회 (일부 제외)</div>
+    <div class="code-row"><div class="code">일본어트랙션5%</div><button class="copy-btn" onclick="copyCode('일본어트랙션5%', this)">코드 복사</button></div>
+  </div>
+
+  <div class="card" data-region="common fukuoka osaka">
+    <div class="meta"><span class="cat">일본 공통 · 철도</span><span class="exp">~12/31</span></div>
+    <div class="title">일본 신칸센·철도 티켓 3% 할인</div>
+    <div class="desc">최대 US$10 할인 · 1계정 2회 · 선착순</div>
+    <div class="code-row"><div class="code">JPRAILYESALE</div><button class="copy-btn" onclick="copyCode('JPRAILYESALE', this)">코드 복사</button></div>
+  </div>
+
+  <div class="card" data-region="common fukuoka osaka">
+    <div class="meta"><span class="cat">일본 공통 · 버스</span><span class="exp">~27/1/31</span></div>
+    <div class="title">일본 버스 티켓 5% 할인</div>
+    <div class="desc">최대 US$7 할인 · 1계정 5회 · 선착순</div>
+    <div class="code-row"><div class="code">BUSLAUNCH5</div><button class="copy-btn" onclick="copyCode('BUSLAUNCH5', this)">코드 복사</button></div>
+  </div>
+
+  <div class="card" data-region="osaka">
+    <div class="meta"><span class="cat">오사카·간사이 · 패스</span><span class="exp">~12/31</span></div>
+    <div class="title">간사이 프리미엄 패스(USJ 포함) 5%</div>
+    <div class="desc">최대 US$3 할인 · 지정 패스 전용 · 선착순</div>
+    <div class="code-row"><div class="code">HFIKSPP5OFF</div><button class="copy-btn" onclick="copyCode('HFIKSPP5OFF', this)">코드 복사</button></div>
+  </div>
+
+  <div class="card" data-region="osaka">
+    <div class="meta"><span class="cat">오사카·간사이 · 수하물</span><span class="exp">~12/31</span></div>
+    <div class="title">JR 서일본 신칸센 당일 수하물 배송</div>
+    <div class="desc">6,000엔 할인 · 1계정 1회 · 선착순</div>
+    <div class="code-row"><div class="code">JRWDELIVERY</div><button class="copy-btn" onclick="copyCode('JRWDELIVERY', this)">코드 복사</button></div>
+  </div>
+
+  <div class="card" data-region="fukuoka">
+    <div class="meta"><span class="cat">후쿠오카·큐슈 · 패스</span><span class="exp">~27/3/31</span></div>
+    <div class="title">하우스텐보스 + JR 큐슈 왕복 5%</div>
+    <div class="desc">최대 US$15 할인 · 지정 패키지 전용 · 선착순</div>
+    <div class="code-row"><div class="code">JRBUSAN26</div><button class="copy-btn" onclick="copyCode('JRBUSAN26', this)">코드 복사</button></div>
+  </div>
+
+  <div class="card" data-region="etc">
+    <div class="meta"><span class="cat">기타 일본 · 렌트카</span><span class="exp">~12/31</span></div>
+    <div class="title">일본 렌트카 2만 원 할인</div>
+    <div class="desc">25만 원 이상 구매 시 · 1계정 1회 · 선착순</div>
+    <div class="code-row"><div class="code">KLKJPCAR20000</div><button class="copy-btn" onclick="copyCode('KLKJPCAR20000', this)">코드 복사</button></div>
+  </div>
+
+  <div class="card" data-region="etc">
+    <div class="meta"><span class="cat">기타 일본 · 홋카이도</span><span class="exp">~12/31</span></div>
+    <div class="title">홋카이도 투어 5% 할인</div>
+    <div class="desc">10만 원 이상 · 최대 1만 원 · 1계정 1회</div>
+    <div class="code-row"><div class="code">홋카이도투어5%</div><button class="copy-btn" onclick="copyCode('홋카이도투어5%', this)">코드 복사</button></div>
+  </div>
+
+  <div class="card" data-region="etc">
+    <div class="meta"><span class="cat">기타 일본 · 호쿠리쿠</span><span class="exp">~27/3/31</span></div>
+    <div class="title">다카야마-호쿠리쿠 + 후쿠이 패스</div>
+    <div class="desc">3,000엔 할인 · 지정 패키지 전용 · 1계정 1회</div>
+    <div class="code-row"><div class="code">TAKAYAMA2800</div><button class="copy-btn" onclick="copyCode('TAKAYAMA2800', this)">코드 복사</button></div>
+  </div>
+
+  <div class="note">
+    클룩 쿠폰은 예산 조기 소진 시 별도 고지 없이 마감될 수 있어요. 최종 할인 금액은 결제 화면 기준으로 확인해 주세요.<br>
+    제휴 링크를 통한 예약 시 일정액의 수수료를 제공받습니다.
+  </div>
+</div>
+<script>
+function filterRegion(region, btn) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.card').forEach(c => {
+    const r = c.dataset.region || '';
+    c.style.display = (region === 'all' || r.split(' ').includes(region)) ? 'block' : 'none';
+  });
+}
+function copyCode(text, btn) {
+  const done = () => {
+    const old = btn.textContent;
+    btn.textContent = '복사됨';
+    btn.classList.add('done');
+    setTimeout(() => { btn.textContent = old; btn.classList.remove('done'); }, 1500);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done).catch(() => fallback(text, done));
+  } else {
+    fallback(text, done);
+  }
+}
+function fallback(text, done) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  document.body.appendChild(ta);
+  ta.select();
+  document.execCommand('copy');
+  document.body.removeChild(ta);
+  done();
+}
+</script>
+</body>
+</html>
