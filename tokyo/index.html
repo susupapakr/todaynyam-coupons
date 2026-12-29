@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>도쿄·간토 클룩 할인쿠폰 | todaynyam</title>
+<style>
+  :root {
+    --bg: #faf6f0;
+    --card: #ffffff;
+    --ink: #22201d;
+    --muted: #6f675d;
+    --accent: #c62b45;
+    --accent-soft: #fdecef;
+    --line: #eadfd3;
+    --ok: #1b8a5a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+    padding: 20px 16px 48px;
+  }
+  .wrap { max-width: 480px; margin: 0 auto; }
+  .header {
+    background: linear-gradient(135deg, #d9435c, #b7223c);
+    color: #fff;
+    border-radius: 18px;
+    padding: 22px 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 8px 20px rgba(198, 43, 69, 0.18);
+  }
+  .header .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(255,255,255,0.22);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  .header h1 { font-size: 21px; font-weight: 800; letter-spacing: -0.02em; }
+  .header p { font-size: 13px; opacity: 0.92; margin-top: 6px; }
+  .notice-banner {
+    background: #fff8f5;
+    border: 1px solid #f0c6cb;
+    border-radius: 14px;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #7a1f30;
+    line-height: 1.55;
+    text-align: center;
+    letter-spacing: -0.01em;
+    word-break: keep-all;
+    text-wrap: balance;
+    box-shadow: 0 2px 8px rgba(198, 43, 69, 0.07);
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 12px;
+  }
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .title { font-size: 15px; font-weight: 700; color: var(--ink); }
+  .exp {
+    flex-shrink: 0;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 3px 8px;
+    border-radius: 999px;
+  }
+  .desc { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+  .code-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .code {
+    flex: 1;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 14px;
+    font-weight: 700;
+    background: #f6f1ea;
+    border: 1px dashed #d7c7b5;
+    border-radius: 10px;
+    padding: 10px 12px;
+    color: var(--ink);
+    word-break: break-all;
+  }
+  .copy-btn {
+    flex-shrink: 0;
+    min-height: 44px;
+    padding: 0 16px;
+    border: none;
+    border-radius: 10px;
+    background: var(--ink);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .copy-btn.done { background: var(--ok); }
+  .note {
+    font-size: 12px;
+    color: var(--muted);
+    background: #f2ece3;
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-top: 16px;
+  }
+  .back {
+    display: block;
+    text-align: center;
+    margin-top: 16px;
+    padding: 13px;
+    border-radius: 12px;
+    background: #fff;
+    border: 1px solid var(--line);
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <div class="badge">todaynyam · 클룩 제휴 쿠폰</div>
+    <h1>🇯🇵 도쿄·간토 할인쿠폰</h1>
+    <p>원하는 쿠폰 코드를 탭해서 복사한 뒤 클룩 결제창에 붙여 넣어 주세요.</p>
+  </div>
+
+  <div class="notice-banner">todaynyam 채널 제휴·프로모션 쿠폰 모아보기 — 한눈에 확인하고 복사하세요</div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="title">첫 숙소 예약 5% 할인 (클룩 앱)</div>
+      <div class="exp">상시</div>
+    </div>
+    <div class="desc">클룩 앱에서 숙소를 처음 예약할 때 적용돼요 · 앱 전용</div>
+    <div class="code-row">
+      <div class="code">HOTELONAPP</div>
+      <button class="copy-btn" onclick="copyCode('HOTELONAPP', this)">복사</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="title">일본 호텔 7% 할인</div>
+      <div class="exp">~12/31</div>
+    </div>
+    <div class="desc">최대 2만 원 할인 · 선착순 마감 · 타 쿠폰 중복 불가</div>
+    <div class="code-row">
+      <div class="code">일본호텔7%할인_2612</div>
+      <button class="copy-btn" onclick="copyCode('일본호텔7%할인_2612', this)">복사</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="title">일본 어트랙션 5% 할인</div>
+      <div class="exp">~12/31</div>
+    </div>
+    <div class="desc">최소 금액 없음 · 최대 4천 원 · 1계정 1회 (일부 상품 제외)</div>
+    <div class="code-row">
+      <div class="code">일본어트랙션5%</div>
+      <button class="copy-btn" onclick="copyCode('일본어트랙션5%', this)">복사</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="title">일본 신칸센·철도 티켓 3% 할인</div>
+      <div class="exp">~12/31</div>
+    </div>
+    <div class="desc">최대 $10 할인 · 1계정 2회 · 선착순 소진 시 마감</div>
+    <div class="code-row">
+      <div class="code">JPRAILYESALE</div>
+      <button class="copy-btn" onclick="copyCode('JPRAILYESALE', this)">복사</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="title">일본 버스 티켓 5% 할인</div>
+      <div class="exp">~27/1/31</div>
+    </div>
+    <div class="desc">최대 $7 할인 · 1계정 5회 · 선착순 마감</div>
+    <div class="code-row">
+      <div class="code">BUSLAUNCH5</div>
+      <button class="copy-btn" onclick="copyCode('BUSLAUNCH5', this)">복사</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="title">일본 렌터카 2만 원 할인</div>
+      <div class="exp">~12/31</div>
+    </div>
+    <div class="desc">25만 원 이상 구매 시 · 1계정 1회 · 선착순</div>
+    <div class="code-row">
+      <div class="code">KLKJPCAR20000</div>
+      <button class="copy-btn" onclick="copyCode('KLKJPCAR20000', this)">복사</button>
+    </div>
+  </div>
+
+  <div class="note">
+    클룩 쿠폰은 예산 조기 소진 시 별도 고지 없이 종료될 수 있어요. 최종 할인 금액은 결제 페이지 기준으로 확인해 주세요.<br>
+    기준일: 2026-12-29 · 제휴 링크를 통한 예약 시 일정액의 수수료를 제공받습니다.
+  </div>
+
+  <a class="back" href="https://link.inpock.co.kr/todaynyam">← todaynyam 추천템으로 돌아가기</a>
+  <a class="back" href="../">전체 일본 여행 할인쿠폰 보기</a>
+</div>
+<script>
+function copyCode(text, btn) {
+  const done = () => {
+    const old = btn.textContent;
+    btn.textContent = '복사됨';
+    btn.classList.add('done');
+    setTimeout(() => { btn.textContent = old; btn.classList.remove('done'); }, 1500);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done).catch(() => fallback(text, done));
+  } else {
+    fallback(text, done);
+  }
+}
+function fallback(text, done) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  document.body.appendChild(ta);
+  ta.select();
+  document.execCommand('copy');
+  document.body.removeChild(ta);
+  done();
+}
+</script>
+</body>
+</html>
