@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F6EBD4">
+<meta name="description" content="실용적인 육아템 및 살림템 추천">
+<title>수수아빠 추천템</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%234A2E1E'/%3E%3Ctext x='32' y='43' font-size='30' font-family='sans-serif' font-weight='700' fill='%23fff' text-anchor='middle'%3E%EC%88%98%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<style>
+:root{
+  --bg:#F6EBD4; --desk-a:#EADCC2; --desk-b:#D8C49E;
+  --card:#FFFCF5; --card-line:#EFE2C7; --shadow:0 1px 2px rgba(74,46,30,.06), 0 8px 18px -12px rgba(74,46,30,.28);
+  --tint:#F2E5C8; --ink:#3B2A1E; --ink2:#6A5644; --muted:#927E68; --line:#E7D6B5;
+  --accent:#9A5F34; --accent-deep:#4E2F1D; --accent-soft:#F2E2C6;
+  --accent-ring:rgba(154,95,52,.18); --accent-shadow:rgba(78,47,29,.28);
+  --notice-bg:#4A2E1E; --num-bg:rgba(78,47,29,.88); --mark-bg:#F8DC96;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;color:var(--ink);
+  background-color:var(--desk-a);
+  background-image:radial-gradient(120% 55% at 50% 0%,rgba(255,255,255,.5) 0%,rgba(255,255,255,0) 60%),linear-gradient(180deg,var(--desk-a) 0%,var(--desk-b) 100%);
+  background-attachment:fixed;
+  font-family:'Pretendard','Apple SD Gothic Neo','Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif;
+  -webkit-font-smoothing:antialiased;word-break:keep-all;overflow-y:scroll}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+img{display:block}
+.app{position:relative;max-width:440px;min-height:100vh;margin:0 auto;background:var(--bg);box-shadow:0 30px 80px rgba(60,40,20,.28)}
+@media (max-width:440px){.app{box-shadow:none}}
+
+/* top affiliate notice */
+.notice{background:var(--notice-bg);color:#fff;font-size:10.5px;font-weight:500;letter-spacing:-.2px;line-height:1.2;padding:6px 10px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* brand profile */
+.hero{display:flex;align-items:center;gap:11px;padding:11px 14px 5px}
+.avatar{width:46px;height:46px;border-radius:50%;object-fit:cover;flex:none;background:var(--tint);border:2px solid #fff;box-shadow:0 2px 8px rgba(90,60,30,.18)}
+.hero-text{flex:1;min-width:0}
+.hero h1{margin:0;font-size:16.5px;font-weight:800;letter-spacing:-.45px;line-height:1.25;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hero h1 .sub{font-size:12px;font-weight:700;color:var(--accent);letter-spacing:-.3px;margin-left:5px}
+.hero .bio{margin:3px 0 0;font-size:11px;line-height:1.38;color:var(--ink2);letter-spacing:-.2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+/* search */
+.search-wrap{padding:5px 12px 2px}
+.search{display:flex;align-items:center;gap:6px;height:40px;padding:0 8px 0 12px;background:var(--card);border:1px solid var(--line);border-radius:999px;box-shadow:0 1px 2px rgba(90,60,30,.05);transition:border-color .15s,box-shadow .15s}
+.search:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-ring)}
+.search .ic{width:16px;height:16px;flex:none;color:var(--muted)}
+.search input{flex:1;min-width:0;height:100%;border:0;outline:0;background:transparent;font:inherit;font-size:13px;font-weight:500;letter-spacing:-.25px;color:var(--ink);padding:0}
+.search input::placeholder{color:#A89D8C;font-weight:400}
+.search .clr{flex:none;width:24px;height:24px;border-radius:50%;background:var(--tint);color:var(--ink2);display:none;align-items:center;justify-content:center;font-size:16px;line-height:1;font-weight:500}
+.search.has-q .clr{display:flex}
+
+/* sticky horizontal category tabs */
+.tabs{position:sticky;top:0;z-index:60;display:flex;gap:6px;overflow-x:auto;padding:8px 12px;background:var(--bg);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;display:inline-flex;align-items:center;height:32px;padding:0 13px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:12.5px;font-weight:700;letter-spacing:-.3px;color:var(--ink2);white-space:nowrap;transition:background .15s,color .15s,border-color .15s,box-shadow .15s}
+.tab.active{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 4px 10px -2px var(--accent-shadow)}
+
+/* main */
+main{padding:2px 12px 20px}
+.overview{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 0 10px;padding:9px 12px;border-radius:13px;background:var(--accent-soft);color:var(--accent-deep);font-size:11.5px;font-weight:600;letter-spacing:-.25px;line-height:1.3}
+.overview b{font-size:13px;font-weight:800}
+.overview .ov-hint{font-size:10.5px;font-weight:600;opacity:.82;white-space:nowrap}
+.app:not([data-tab="all"]) .overview{display:none}
+
+/* group (region / category) visibility */
+.group{display:none}
+.app[data-tab="all"] .group{display:block}
+.app[data-tab="all"] .group .region-body{display:none}
+.app[data-tab="all"] .group.open .region-body{display:block;margin-top:2px;padding-bottom:4px}
+.app[data-tab="all"] .group.open .region-bar{border-color:var(--accent);box-shadow:0 0 0 1.5px var(--accent-ring),var(--shadow)}
+.app:not([data-tab="all"]) .group.active{display:block}
+.app:not([data-tab="all"]) .group .region-bar{display:none}
+.app:not([data-tab="all"]) .group .region-body{display:block}
+
+/* collapsed summary bar (전체 tab) */
+.region-bar{width:100%;display:flex;align-items:center;gap:10px;padding:11px 11px 11px 12px;margin-bottom:9px;background:var(--card);border:1px solid var(--card-line);border-radius:16px;box-shadow:var(--shadow);text-align:left;transition:border-color .15s,box-shadow .15s,transform .12s}
+.region-bar:active{transform:scale(.988)}
+.rb-emoji{width:40px;height:40px;flex:none;border-radius:12px;background:var(--tint);display:grid;place-items:center;font-size:20px;line-height:1}
+.rb-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.rb-top{display:flex;align-items:center;gap:6px;min-width:0}
+.rb-name{font-size:15px;font-weight:800;letter-spacing:-.45px;color:var(--ink);line-height:1.25}
+.rb-count{flex:none;font-size:11px;font-weight:800;letter-spacing:-.2px;color:var(--accent-deep);background:var(--accent-soft);border-radius:999px;padding:2px 7px;line-height:1.25}
+.rb-sub{font-size:10.5px;font-weight:500;color:var(--muted);letter-spacing:-.2px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chev{width:26px;height:26px;flex:none;border-radius:50%;background:var(--tint);color:var(--accent-deep);display:grid;place-items:center;transition:transform .28s ease}
+.chev svg,.sec-chev svg{display:block}
+.region-bar[aria-expanded="true"] .chev{transform:rotate(180deg)}
+
+/* coupon / guide banner */
+.coupon,.guide{position:relative;display:block;margin-bottom:10px;border-radius:16px;overflow:hidden;background:var(--card);box-shadow:0 10px 22px -10px rgba(60,35,15,.45)}
+.coupon img{width:100%;aspect-ratio:2/1;object-fit:cover}
+.coupon .cta{position:absolute;right:8px;bottom:8px;display:inline-flex;align-items:center;gap:3px;padding:5px 9px;border-radius:999px;background:rgba(255,255,255,.96);color:var(--accent-deep);font-size:10.5px;font-weight:800;letter-spacing:-.25px;box-shadow:0 2px 6px rgba(0,0,0,.22);line-height:1.2}
+.guide img{width:100%;aspect-ratio:3/1;object-fit:cover}
+.guide-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 11px;border-top:1px solid var(--card-line)}
+.guide-bar b{font-size:11.5px;font-weight:800;letter-spacing:-.3px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.guide-bar .cta-inline{flex:none;font-size:10.5px;font-weight:800;color:var(--accent-deep);background:var(--accent-soft);border-radius:999px;padding:4px 8px;letter-spacing:-.2px}
+
+/* accordion section */
+.section{background:var(--card);border:1px solid var(--card-line);border-radius:18px;box-shadow:var(--shadow);margin-bottom:10px;overflow:hidden}
+.sec-head{width:100%;display:flex;align-items:center;gap:7px;padding:11px 11px 11px 13px;text-align:left}
+.sec-ic{font-size:15px;line-height:1;flex:none}
+.sec-name{font-size:14px;font-weight:800;letter-spacing:-.4px;color:var(--ink);line-height:1.25}
+.sec-badge{flex:none;font-size:11px;font-weight:800;letter-spacing:-.2px;color:var(--accent-deep);background:var(--tint);border-radius:999px;padding:2px 8px;line-height:1.3}
+.sec-chev{margin-left:auto;flex:none;width:26px;height:26px;border-radius:50%;background:var(--tint);color:var(--accent-deep);display:grid;place-items:center;transition:transform .28s ease}
+.section.open .sec-chev{transform:rotate(180deg)}
+.sec-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s cubic-bezier(.25,.75,.25,1)}
+.section.open .sec-panel{grid-template-rows:1fr}
+.sec-inner{overflow:hidden;min-height:0}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px 6px;margin:0 8px;padding:10px 0 12px;border-top:1px dashed var(--line)}
+.sec-note{margin:-2px 8px 11px;padding:8px 10px;border-radius:10px;background:var(--tint);color:var(--accent-deep);font-size:10.5px;font-weight:600;letter-spacing:-.2px;line-height:1.4}
+
+/* product card */
+.card{display:block;min-width:0}
+.thumb{position:relative;aspect-ratio:1/1;border-radius:11px;overflow:hidden;background:var(--tint)}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.num{position:absolute;top:4px;left:4px;min-width:19px;height:19px;padding:0 5px;border-radius:7px;background:var(--num-bg);color:#fff;font-size:10px;font-weight:800;display:grid;place-items:center;line-height:1;box-shadow:0 1px 4px rgba(0,0,0,.25);letter-spacing:0}
+.c-title{margin-top:5px;font-size:12px;font-weight:700;line-height:1.34;letter-spacing:-.38px;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.68em;overflow-wrap:anywhere}
+.c-title .brand{font-weight:800}
+.c-desc{margin-top:2px;font-size:10.5px;font-weight:500;line-height:1.34;letter-spacing:-.28px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.68em;overflow-wrap:anywhere}
+
+/* live search results */
+.search-view{display:none;padding:2px 12px 20px}
+.app.searching main{display:none}
+.app.searching .search-view{display:block}
+.sv-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 2px 8px;font-size:12px;font-weight:600;color:var(--ink2);letter-spacing:-.2px}
+.sv-head b{color:var(--accent-deep);font-weight:800}
+.sv-clear{flex:none;font-size:11px;font-weight:700;color:var(--accent-deep);background:var(--accent-soft);border-radius:999px;padding:4px 10px}
+.sv-group{display:flex;align-items:center;gap:6px;margin:14px 4px 8px}
+.sv-emoji{font-size:15px;line-height:1}
+.sv-gname{font-size:13.5px;font-weight:800;letter-spacing:-.35px;color:var(--ink)}
+.sv-gcount{font-size:11px;font-weight:800;color:var(--accent-deep);background:var(--accent-soft);border-radius:999px;padding:2px 7px}
+.sv-banner{display:flex;align-items:center;gap:8px;margin:0 0 8px;padding:10px 12px;background:var(--card);border:1px solid var(--card-line);border-radius:14px;box-shadow:var(--shadow)}
+.sv-b-ic{flex:none;font-size:16px;line-height:1}
+.sv-b-t{flex:1;min-width:0;font-size:12.5px;font-weight:800;letter-spacing:-.3px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sv-b-cta{flex:none;font-size:10.5px;font-weight:800;color:var(--accent-deep);background:var(--accent-soft);border-radius:999px;padding:4px 8px;letter-spacing:-.2px;white-space:nowrap}
+.search-sec .sec-head.static{cursor:default}
+.empty{margin:26px 4px;padding:26px 16px;text-align:center;background:var(--card);border:1px dashed var(--line);border-radius:16px;font-size:12.5px;line-height:1.6;color:var(--ink2);font-weight:600}
+.empty b{color:var(--accent-deep)}
+mark{background:var(--mark-bg);color:inherit;border-radius:3px;padding:0 1px}
+
+/* footer */
+.foot{padding:16px 16px 28px;border-top:1px solid var(--line);margin-top:6px;text-align:center}
+.foot p{margin:0 0 5px;font-size:10px;line-height:1.5;color:var(--muted);letter-spacing:-.2px}
+.foot .fb{font-size:11px;font-weight:800;color:var(--accent-deep);letter-spacing:-.2px;margin:0}
+
+/* bottom sheet (detail popup) */
+html.sheet-lock,body.sheet-lock{overflow:hidden}
+.sheet-root{position:fixed;inset:0;z-index:300;display:flex;justify-content:center;align-items:flex-end;visibility:hidden;pointer-events:none;transition:visibility 0s linear .38s}
+.sheet-root.open{visibility:visible;pointer-events:auto;transition:visibility 0s}
+.sheet-dim{position:absolute;inset:0;background:rgba(24,16,8,.56);opacity:0;transition:opacity .32s ease}
+.sheet-root.open .sheet-dim{opacity:1}
+.sheet{position:relative;width:100%;max-width:440px;max-height:88vh;max-height:88dvh;display:flex;flex-direction:column;background:var(--card);border-radius:24px 24px 0 0;box-shadow:0 -14px 44px rgba(40,25,10,.38);transform:translateY(104%);transition:transform .38s cubic-bezier(.2,.8,.22,1);will-change:transform;overflow:hidden;outline:none}
+.sheet-root.open .sheet{transform:translateY(0)}
+.sheet-root.dragging .sheet{transition:none}
+.sheet-grip{position:relative;flex:none;height:44px;touch-action:none}
+.sheet-handle{position:absolute;left:50%;top:9px;margin-left:-20px;width:40px;height:4.5px;border-radius:999px;background:var(--line)}
+.sheet-x{position:absolute;right:10px;top:6px;width:32px;height:32px;border-radius:50%;background:var(--tint);color:var(--ink2);display:grid;place-items:center;transition:background .15s,transform .12s}
+.sheet-x:hover{background:var(--accent-soft);color:var(--accent-deep)}
+.sheet-x:active{transform:scale(.92)}
+.sheet-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:0 16px 14px;scrollbar-width:none}
+.sheet-scroll::-webkit-scrollbar{display:none}
+.sh-hero{position:relative;border-radius:16px;overflow:hidden;background:var(--tint);aspect-ratio:16/11}
+.sh-hero img{width:100%;height:100%;object-fit:cover}
+.sh-badges{position:absolute;left:10px;top:10px;display:flex;align-items:center;gap:5px;max-width:calc(100% - 20px)}
+.sh-badge-num{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 8px;border-radius:8px;background:var(--accent);color:#fff;font-size:12px;font-weight:800;line-height:1;letter-spacing:0;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.sh-badge-cat{display:inline-block;height:24px;line-height:24px;padding:0 9px;border-radius:8px;background:var(--num-bg);color:#fff;font-size:11px;font-weight:700;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 2px 8px rgba(0,0,0,.22)}
+.sh-main{padding-top:14px}
+.sh-eyebrow{font-size:11px;font-weight:800;letter-spacing:-.2px;color:var(--accent);margin:0 0 4px}
+.sh-title{margin:0;font-size:20px;font-weight:800;letter-spacing:-.6px;line-height:1.32;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
+.sh-chips{display:flex;flex-wrap:wrap;gap:6px;margin:11px 0 0}
+.sh-chip{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent-deep);font-size:11.5px;font-weight:800;letter-spacing:-.25px;line-height:1;white-space:nowrap}
+.sh-chip.star{background:var(--accent);color:#fff}
+.sh-body{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.sh-kicker{display:flex;align-items:center;gap:6px;margin:0 0 8px;font-size:13px;font-weight:800;letter-spacing:-.3px;color:var(--accent-deep)}
+.sh-kicker::before{content:'';width:3.5px;height:12px;border-radius:2px;background:var(--accent)}
+.sh-lead{margin:0 0 13px;font-size:13.5px;font-weight:500;line-height:1.72;letter-spacing:-.3px;color:var(--ink);word-break:keep-all}
+.sh-facts{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;margin:0 0 13px;padding:11px 12px;border-radius:13px;background:var(--tint)}
+.sh-facts dt{font-size:11.5px;font-weight:800;color:var(--accent-deep);letter-spacing:-.25px;line-height:1.6;white-space:nowrap}
+.sh-facts dd{margin:0;font-size:12px;font-weight:500;color:var(--ink2);letter-spacing:-.25px;line-height:1.6;overflow-wrap:anywhere}
+.sh-sec{margin:0 0 13px}
+.sh-sec h3{margin:0 0 6px;font-size:12.5px;font-weight:800;letter-spacing:-.3px;color:var(--ink);line-height:1.4}
+.sh-sec p{margin:0 0 6px;font-size:12.8px;font-weight:500;line-height:1.68;letter-spacing:-.28px;color:var(--ink2);word-break:keep-all}
+.sh-sec ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px}
+.sh-sec li{position:relative;padding-left:12px;font-size:12.8px;font-weight:500;line-height:1.62;letter-spacing:-.28px;color:var(--ink2);word-break:keep-all}
+.sh-sec li::before{content:'';position:absolute;left:1px;top:.66em;width:4.5px;height:4.5px;border-radius:50%;background:var(--accent);opacity:.8}
+.sh-sec.box{margin:2px 0 4px;padding:11px 12px;border-radius:13px;background:var(--tint)}
+.sh-sec.box h3{color:var(--accent-deep)}
+.sh-note{margin:8px 0 0;padding-top:10px;border-top:1px dashed var(--line);font-size:11px;font-weight:500;line-height:1.58;color:var(--muted);letter-spacing:-.2px;word-break:keep-all}
+.sheet-foot{flex:none;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--card-line);box-shadow:0 -8px 20px -16px rgba(60,40,20,.5)}
+.sheet-cta{display:flex;align-items:center;justify-content:center;width:100%;height:52px;border-radius:16px;background:linear-gradient(180deg,var(--accent) 0%,var(--accent-deep) 100%);color:#fff;font-size:15.5px;font-weight:800;letter-spacing:-.35px;box-shadow:0 8px 18px -8px var(--accent-shadow);transition:transform .12s,filter .15s}
+.sheet-cta:active{transform:scale(.985);filter:brightness(1.04)}
+.sheet-cta .arr{margin-left:5px;font-weight:700}
+.sheet-note{margin:7px 0 0;text-align:center;font-size:10.5px;font-weight:500;line-height:1.4;color:var(--muted);letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+</style>
+</head>
+<body>
+<div class="app" id="app" data-tab="all">
+
+  <div class="notice" title="이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.">쿠팡 파트너스 활동의 일환으로 수수료를 제공받습니다</div>
+
+  <header class="hero">
+    <img class="avatar" src="https://d13k46lqgoj3d6.cloudfront.net/2026/12/8/2026-12-8-1796693405469.webp?w=200" alt="수수아빠 추천템 프로필 이미지" width="46" height="46">
+    <div class="hero-text">
+      <h1>수수아빠 추천템<span class="sub">susupapa.pick</span></h1>
+      <p class="bio">실용적인 육아템 및 살림템 추천</p>
+    </div>
+  </header>
+
+  <div class="search-wrap">
+    <div class="search" id="searchBox" role="search">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.6-3.6"></path></svg>
+      <input id="q" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="브랜드·제품·카테고리 검색" aria-label="통합 검색">
+      <button class="clr" id="clrBtn" type="button" aria-label="검색어 지우기">&times;</button>
+    </div>
+  </div>
+
+  <nav class="tabs" id="tabs" role="tablist" aria-label="카테고리"><button class="tab active" type="button" role="tab" data-tab="all" aria-selected="true">전체</button><button class="tab" type="button" role="tab" data-tab="food" aria-selected="false">먹거리·간식</button><button class="tab" type="button" role="tab" data-tab="hygiene" aria-selected="false">위생·세제</button><button class="tab" type="button" role="tab" data-tab="teeth" aria-selected="false">칫솔·치약</button><button class="tab" type="button" role="tab" data-tab="skin" aria-selected="false">스킨·바스</button><button class="tab" type="button" role="tab" data-tab="meal" aria-selected="false">식사·수면</button><button class="tab" type="button" role="tab" data-tab="clothes" aria-selected="false">의류·방한복</button></nav>
+
+  <main id="main">
+    
+    <div class="overview" id="overview">
+      <span>전체 <b id="ovCount">0</b>개 추천 브랜드</span>
+      <span class="ov-hint">카테고리를 누르면 펼쳐져요</span>
+    </div>
+    <div id="groups"></div>
+
+  </main>
+
+  <div class="search-view" id="searchView" aria-live="polite">
+    <div class="sv-head"><span id="svTitle"></span></div>
+    <div id="svBody"></div>
+  </div>
+
+  <footer class="foot">
+    <p>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    <p class="fb">수수아빠 추천템 · susupapa.pick</p>
+  </footer>
+
+  <div class="sheet-root" id="sheetRoot" inert>
+    <div class="sheet-dim" id="sheetDim"></div>
+    <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" tabindex="-1">
+      <div class="sheet-grip" id="sheetGrip">
+        <span class="sheet-handle" aria-hidden="true"></span>
+        <button class="sheet-x" id="sheetClose" type="button" aria-label="상세 닫기">
+          <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="sheet-scroll" id="sheetScroll"></div>
+      <div class="sheet-foot">
+        <a class="sheet-cta" id="sheetCta" href="#" target="_blank" rel="sponsored nofollow noopener"></a>
+        <p class="sheet-note" id="sheetNote">쿠팡 파트너스 활동의 일환으로 수수료를 제공받습니다</p>
+      </div>
+    </section>
+  </div>
+
+</div>
+<noscript><p style="padding:20px;text-align:center;font-size:13px">이 페이지를 보려면 자바스크립트를 켜 주세요.</p></noscript>
+<script>
+(function () {
+  'use strict';
+  var DATA = {"site":"susupapa","title":"수수아빠 추천템","brand":"수수아빠 추천템","tagline":"susupapa.pick","bio":"실용적인 육아템 및 살림템 추천","avatar":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/8/2026-12-8-1796693405469.webp?w=200","notice":"쿠팡 파트너스 활동의 일환으로 수수료를 제공받습니다","noticeFull":"이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.","searchPlaceholder":"브랜드·제품·카테고리 검색","tabs":[{"id":"all","label":"전체"},{"id":"food","label":"먹거리·간식"},{"id":"hygiene","label":"위생·세제"},{"id":"teeth","label":"칫솔·치약"},{"id":"skin","label":"스킨·바스"},{"id":"meal","label":"식사·수면"},{"id":"clothes","label":"의류·방한복"}],"categories":[{"id":"food","emoji":"🍪","name":"먹거리·간식","sections":[{"id":"food-간식","raw":"간식","name":"간식","emoji":"🍪","note":null,"items":[{"num":1,"brand":"퓨어잇","feat":"유기농 떡뻥 · 요거트큐브","desc":"유기농 떡뻥, 다양한 간식 라인업","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/9/2026-12-9-1796843261130.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/9/2026-12-9-1796843261130.webp?w=700","url":"https://link.coupang.com/a/jOFRLAXr1U"},{"num":2,"brand":"내아이애","feat":"떡뻥 · 퍼프링","desc":"소비자만족지수 4년 연속 수상","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/9/2026-12-9-1796843357745.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/9/2026-12-9-1796843357745.webp?w=700","url":"https://link.coupang.com/a/jOFTySS9GS"},{"num":3,"brand":"올바름","feat":"독도 쌀과자 · 떡뻥","desc":"독도 표기를 지킨 쌀과자 브랜드","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/9/2026-12-9-1796843457268.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/9/2026-12-9-1796843457268.webp?w=700","url":"https://link.coupang.com/a/jOFVyAVNPo"},{"num":4,"brand":"질마재농장","feat":"유기농 쌀과자 · 떡뻥","desc":"고창산 유기농 쌀과 정성 제조","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/9/2026-12-9-1796844422827.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/9/2026-12-9-1796844422827.webp?w=700","url":"https://link.coupang.com/a/jOFXAXU1Lw"},{"num":5,"brand":"아이보리","feat":"무첨가 쌀과자 · 떡뻥","desc":"20년 제조 노하우와 무첨가 쌀과자","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/9/2026-12-9-1796844520586.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/9/2026-12-9-1796844520586.webp?w=700","url":"https://link.coupang.com/a/jOFX7dWGf6"},{"num":6,"brand":"또또맘","feat":"고구마 간식 · 퍼핑스낵","desc":"고구마부터 다양한 퍼핑스낵까지","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/9/2026-12-9-1796844604080.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/9/2026-12-9-1796844604080.webp?w=700","url":"https://link.coupang.com/a/jOFZr08GuO"},{"num":7,"brand":"아넬라","feat":"100% 과일퓨레","desc":"과일 그대로 담은 100% 퓨레","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/9/2026-12-9-1796844743298.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/9/2026-12-9-1796844743298.webp?w=700","url":"https://link.coupang.com/a/jOF0UC4pem"},{"num":8,"brand":"지후쌀과자","feat":"지후떡뻥 · 쌀과자","desc":"다양한 맛과 실속 있는 묶음 구성","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/9/2026-12-9-1796844845169.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/9/2026-12-9-1796844845169.webp?w=700","url":"https://link.coupang.com/a/jOF2DAFkGq"},{"num":9,"brand":"베베모메","feat":"유기농 떡뻥 · 이유식 재료","desc":"유기농 떡뻥과 이유식 재료 구성","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/9/2026-12-9-1796844899631.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/9/2026-12-9-1796844899631.webp?w=700","url":"https://link.coupang.com/a/jOF4yEvhvw"},{"num":10,"brand":"룰루맘","feat":"리얼 빼빼구마","desc":"고구마를 활용한 원물 간식","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/9/2026-12-9-1796845016292.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/9/2026-12-9-1796845016292.webp?w=700","url":"https://link.coupang.com/a/jOF5fD3GQC"},{"num":11,"brand":"아이얌","feat":"떡뻥 · 웨하스 · 두부와플","desc":"성장 단계별 다양한 간식 구성","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/9/2026-12-9-1796845352387.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/9/2026-12-9-1796845352387.webp?w=700","url":"https://link.coupang.com/a/jOGmP2wR40"},{"num":12,"brand":"요미요미","feat":"유기농 쌀과자 · 오가닉퍼프","desc":"유기농 원료와 집기 편한 간식","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/9/2026-12-9-1796845409082.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/9/2026-12-9-1796845409082.webp?w=700","url":"https://link.coupang.com/a/jOGo0X24Ki"},{"num":13,"brand":"아이배냇","feat":"롱떡뻥 · 핑거요거트","desc":"다양한 식재료와 연령별 간식","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/9/2026-12-9-1796846041912.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/9/2026-12-9-1796846041912.webp?w=700","url":"https://link.coupang.com/a/jOGrnUwW7M"},{"num":14,"brand":"베베쿡","feat":"빼빼롱뻥 · 아기 쌀과자","desc":"첫 간식과 자기주도 간식에 적합","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/9/2026-12-9-1796846123572.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/9/2026-12-9-1796846123572.webp?w=700","url":"https://link.coupang.com/a/jOGs2VsQ2K"},{"num":15,"brand":"베베스트","feat":"콩콩 두부과자 · 쌀과자","desc":"두부와 곡물로 다양한 맛과 식감","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/9/2026-12-9-1796846170207.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/9/2026-12-9-1796846170207.webp?w=700","url":"https://link.coupang.com/a/jOGvnGuZDU"}]},{"id":"food-이유식","raw":"이유식","name":"이유식","emoji":"🍚","note":null,"items":[{"num":16,"brand":"베베쿡","feat":"중기·후기 이유식","desc":"다양한 메뉴와 단계별 맞춤 식단","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/9/2026-12-9-1796841378268.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/9/2026-12-9-1796841378268.webp?w=700","url":"https://link.coupang.com/a/jOF7WY4Uto"},{"num":17,"brand":"루솔","feat":"바로밀 실온 이유식","desc":"합리적인 가격과 간편한 실온 이유식","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/9/2026-12-9-1796841303130.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/9/2026-12-9-1796841303130.webp?w=700","url":"https://link.coupang.com/a/jOF9O6CRlQ"},{"num":18,"brand":"엘빈즈","feat":"클래식·실온 이유식","desc":"냉장부터 실온까지 탄탄한 라인업","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/9/2026-12-9-1796841653630.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/9/2026-12-9-1796841653630.webp?w=700","url":"https://link.coupang.com/a/jOGb5t7tD2"},{"num":19,"brand":"푸드케어","feat":"유리병 이유식","desc":"유리병 용기를 사용해 환경호르몬 걱정 없이","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/9/2026-12-9-1796842054118.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/9/2026-12-9-1796842054118.webp?w=700","url":"https://link.coupang.com/a/jOGcFKv8W4"},{"num":20,"brand":"산골이유식","feat":"제철 식재료 이유식","desc":"지리산 지역의 제철 식재료를 활용","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/9/2026-12-9-1796842264042.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/9/2026-12-9-1796842264042.webp?w=700","url":"https://link.coupang.com/a/jOGdnihkVo"},{"num":21,"brand":"짱죽","feat":"중기·후기 이유식","desc":"성장 단계에 맞는 입자와 농도 선택","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/9/2026-12-9-1796842376805.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/9/2026-12-9-1796842376805.webp?w=700","url":"https://link.coupang.com/a/jOGfqDu2Sq"},{"num":22,"brand":"베이비본죽","feat":"월령별 이유식","desc":"본죽의 노하우와 다양한 식단","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/9/2026-12-9-1796842520927.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/9/2026-12-9-1796842520927.webp?w=700","url":"https://link.coupang.com/a/jOGf0Diiw8"},{"num":23,"brand":"배냇밀(아이배냇)","feat":"맞춤 이유식","desc":"월령별 맞춤 이유식과 다양한 메뉴","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/9/2026-12-9-1796842634611.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/9/2026-12-9-1796842634611.webp?w=700","url":"https://link.coupang.com/a/jOGh9tzaI8"},{"num":24,"brand":"맘마밀","feat":"안심이유식","desc":"외출에 편리한 실온 파우치","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/30/2026-12-30-1798605599398.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/30/2026-12-30-1798605599398.webp?w=700","url":"https://link.coupang.com/a/jOGkdEEjOC"},{"num":25,"brand":"닥터리의 로하스밀","feat":"맞춤 배달 이유식","desc":"전문가 설계 식단과 정기배송","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/9/2026-12-9-1796842890678.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/9/2026-12-9-1796842890678.webp?w=700","url":"https://link.coupang.com/a/jOGkHrGbcq"},{"num":26,"brand":"아이꼬야","feat":"맘스쿠킹 이유식","desc":"실온 이유식 · 소고기무국","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/30/2026-12-30-1798605830656.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/30/2026-12-30-1798605830656.webp?w=700","url":"https://link.coupang.com/a/jTztMVlr8C"},{"num":27,"brand":"거버","feat":"어린이 과일퓨레","desc":"배·애호박·옥수수 · 2팩","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/30/2026-12-30-1798605787023.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/30/2026-12-30-1798605787023.webp?w=700","url":"https://link.coupang.com/a/jTzu0OvC4O"}]}]},{"id":"hygiene","emoji":"🧼","name":"위생·세제","sections":[{"id":"hygiene-기저귀","raw":"기저귀","name":"기저귀","emoji":"🧷","note":null,"items":[{"num":28,"brand":"하기스","feat":"네이처메이드 · 매직컴포트","desc":"성장 단계별 다양한 라인업","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/9/2026-12-9-1796847850089.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/9/2026-12-9-1796847850089.webp?w=700","url":"https://link.coupang.com/a/jOGxnirnWu"},{"num":29,"brand":"팸퍼스","feat":"베이비드라이 · 통잠","desc":"밤 기저귀로 활용하기 좋음","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/9/2026-12-9-1796847976073.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/9/2026-12-9-1796847976073.webp?w=700","url":"https://link.coupang.com/a/jOGzFXNUPI"},{"num":30,"brand":"마미포코","feat":"에어핏 공기솔솔 · 슈퍼컴포트","desc":"활동적인 아기를 위한 팬티형","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/9/2026-12-9-1796848076912.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/9/2026-12-9-1796848076912.webp?w=700","url":"https://link.coupang.com/a/jOGAc7qCYe"},{"num":31,"brand":"킨도","feat":"오슬림 · 올데이","desc":"폭넓은 두께와 상황별 다양한 선택지","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/9/2026-12-9-1796848310411.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/9/2026-12-9-1796848310411.webp?w=700","url":"https://link.coupang.com/a/jOGB30Tj6y"},{"num":32,"brand":"페넬로페","feat":"씬씬씬 플러스 · 밤새굿잠","desc":"초슬림형부터 밤기저귀까지","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/9/2026-12-9-1796848394376.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/9/2026-12-9-1796848394376.webp?w=700","url":"https://link.coupang.com/a/jOGCB11xIG"},{"num":33,"brand":"모모래빗","feat":"에코컴포트핏 · 에코드라이","desc":"낮과 밤에 맞춘 기저귀 구성","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/30/2026-12-30-1798606104204.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/30/2026-12-30-1798606104204.webp?w=700","url":"https://link.coupang.com/a/jOGDnAo1MO"},{"num":34,"brand":"나비잠","feat":"울트라씬듀얼핏 · 슈퍼드라이","desc":"부드러운 착용감과 체험팩","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/9/2026-12-9-1796849274356.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/9/2026-12-9-1796849274356.webp?w=700","url":"https://link.coupang.com/a/jOGFAU1Npk"},{"num":35,"brand":"리베로","feat":"터치 밴드형","desc":"스웨덴 · 얇고 부드러운 밤기저귀","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/30/2026-12-30-1798606295978.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/30/2026-12-30-1798606295978.webp?w=700","url":"https://link.coupang.com/a/jTzwaXV0JE"},{"num":36,"brand":"보솜이","feat":"리얼코튼 오가니크","desc":"유기농 순면 · 12시간 흡수","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/30/2026-12-30-1798606253453.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/30/2026-12-30-1798606253453.webp?w=700","url":"https://link.coupang.com/a/jTzxu8wzhA"}]},{"id":"hygiene-물티슈","raw":"아기 물티슈","name":"물티슈","emoji":"🧻","note":null,"items":[{"num":106,"brand":"베베숲","feat":"시그니처 위드 블루","desc":"75g 고평량 · 레이온 엠보","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/29/2026-12-29-1798533622304.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/29/2026-12-29-1798533622304.webp?w=700","url":"https://link.coupang.com/a/jScHjJRRZc"},{"num":107,"brand":"브라운","feat":"프리미엄 옐로우","desc":"73g 도톰 엠보 · 11단계 정수","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/29/2026-12-29-1798533663255.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/29/2026-12-29-1798533663255.webp?w=700","url":"https://link.coupang.com/a/jScH5n1aWy"},{"num":108,"brand":"베베앙","feat":"오리지널 플러스","desc":"100매 대용량 · 리뷰 35만","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/29/2026-12-29-1798533707697.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/29/2026-12-29-1798533707697.webp?w=700","url":"https://link.coupang.com/a/jScJ7I7N80"},{"num":109,"brand":"앙블랑","feat":"인디핑크","desc":"63g 레이쉘 · 무궁화씨 추출물","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/29/2026-12-29-1798533986395.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/29/2026-12-29-1798533986395.webp?w=700","url":"https://link.coupang.com/a/jScMsDwH2i"},{"num":110,"brand":"아이러브베베","feat":"시그니앙 더그린","desc":"생분해 레이온 100% · 75g","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/29/2026-12-29-1798533945175.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/29/2026-12-29-1798533945175.webp?w=700","url":"https://link.coupang.com/a/jScM895Xa0"},{"num":111,"brand":"순둥이","feat":"프리미엄 엠보싱","desc":"65g 엠보 · 더마테스트","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/29/2026-12-29-1798533905295.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/29/2026-12-29-1798533905295.webp?w=700","url":"https://link.coupang.com/a/jScPsEBNU4"},{"num":112,"brand":"리벤스","feat":"시그니처 블루","desc":"75g 가성비 엠보 · 1만원대","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/29/2026-12-29-1798534094121.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/29/2026-12-29-1798534094121.webp?w=700","url":"https://link.coupang.com/a/jScRTthQMm"},{"num":113,"brand":"도담이","feat":"소프트 플레인 물티슈","desc":"가성비 대용량 · 리뷰 6.7만","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/30/2026-12-30-1798610486343.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/30/2026-12-30-1798610486343.webp?w=700","url":"https://link.coupang.com/a/jTzLNo1PUG"},{"num":114,"brand":"블루나","feat":"본 오리지널 물티슈","desc":"100매×10개 · 1만원대","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/30/2026-12-30-1798610439259.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/30/2026-12-30-1798610439259.webp?w=700","url":"https://link.coupang.com/a/jTzMGeeTYq"}]},{"id":"hygiene-세탁세제","raw":"아기 세탁세제","name":"세탁세제","emoji":"🧼","note":null,"items":[{"num":124,"brand":"비앤비","feat":"섬유 세제 알러젠프리향","desc":"1.5L 캡리필 · 중성 APG 세정","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/31/2026-12-31-1798687167074.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/31/2026-12-31-1798687167074.webp?w=700","url":"https://link.coupang.com/a/jU9yEkAK5s"},{"num":125,"brand":"블랑101","feat":"유아 세탁 세제 시그니처","desc":"1L 고농축 · 화이트 우디 머스크향","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/31/2026-12-31-1798687122678.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/31/2026-12-31-1798687122678.webp?w=700","url":"https://link.coupang.com/a/jU9zuVuXJY"},{"num":126,"brand":"네이쳐러브메레","feat":"오리지널 세제","desc":"1.8L 대용량 · pH 7.5 중성","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/31/2026-12-31-1798687080110.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/31/2026-12-31-1798687080110.webp?w=700","url":"https://link.coupang.com/a/jU9Ae67u3w"},{"num":127,"brand":"레드루트","feat":"세탁세제 무향 플러스","desc":"1L 무향 · 비트루트 효소 세정","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/31/2026-12-31-1798687360885.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/31/2026-12-31-1798687360885.webp?w=700","url":"https://link.coupang.com/a/jU9ATbAAii"},{"num":128,"brand":"프로쉬","feat":"베이비 액상 세탁세제","desc":"1.5L · 6중 효소 카모마일","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/31/2026-12-31-1798687322556.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/31/2026-12-31-1798687322556.webp?w=700","url":"https://link.coupang.com/a/jU9BzPotNc"},{"num":129,"brand":"마이비","feat":"순한 유아세제 리필","desc":"2.1L 대용량 · 중성 6무 처방","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/31/2026-12-31-1798687283531.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/31/2026-12-31-1798687283531.webp?w=700","url":"https://link.coupang.com/a/jU9CgoUK60"},{"num":130,"brand":"넬리","feat":"베이비 세탁세제","desc":"726g×2 가루형 · 무향","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/31/2026-12-31-1798687559304.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/31/2026-12-31-1798687559304.webp?w=700","url":"https://link.coupang.com/a/jU9DmrONnU"},{"num":131,"brand":"비지엔젤","feat":"초고농축 아기 세탁세제","desc":"1L 초고농축 · 코튼블라썸향","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/31/2026-12-31-1798687517934.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/31/2026-12-31-1798687517934.webp?w=700","url":"https://link.coupang.com/a/jU9D6ZbkzI"},{"num":132,"brand":"프랭클린","feat":"유아용 세탁세제 리필","desc":"1L 무향 · 비건 인증","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/31/2026-12-31-1798687468128.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/31/2026-12-31-1798687468128.webp?w=700","url":"https://link.coupang.com/a/jU9ENmmmUS"}]}]},{"id":"teeth","emoji":"🪥","name":"칫솔·치약","sections":[{"id":"teeth-칫솔","raw":"칫솔","name":"칫솔","emoji":"🪥","note":null,"items":[{"num":37,"brand":"코도모 (라이온)","feat":"EX 코도모 13S · 14S","desc":"작은 헤드와 마무리 양치에 편리","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/9/2026-12-9-1796860665223.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/9/2026-12-9-1796860665223.webp?w=700","url":"https://link.coupang.com/a/jOGGbwDdNQ"},{"num":38,"brand":"조르단","feat":"스텝1 · 스텝2","desc":"성장 단계별 맞춤 칫솔 설계","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/9/2026-12-9-1796860742118.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/9/2026-12-9-1796860742118.webp?w=700","url":"https://link.coupang.com/a/jOGGGqz5l6"},{"num":39,"brand":"브리스틱","feat":"에르고 유아 칫솔","desc":"부드러운 칫솔모와 편한 손잡이","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/9/2026-12-9-1796860793614.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/9/2026-12-9-1796860793614.webp?w=700","url":"https://link.coupang.com/a/jOGHfI5odw"},{"num":40,"brand":"예꼬맘","feat":"360도 · 단계별 칫솔","desc":"치아 발달 단계별 다양한 구성","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/10/2026-12-10-1796860985380.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/10/2026-12-10-1796860985380.webp?w=700","url":"https://link.coupang.com/a/jOGHH7A7mS"},{"num":41,"brand":"메가텐","feat":"360도 유아 칫솔","desc":"360도 칫솔모로 편리한 양치","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/10/2026-12-10-1796861030583.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/10/2026-12-10-1796861030583.webp?w=700","url":"https://link.coupang.com/a/jOGIkxDku4"},{"num":42,"brand":"큐라덴","feat":"큐라프록스 베이비 · 키즈","desc":"촘촘하고 부드러운 칫솔모","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/10/2026-12-10-1796861149792.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/10/2026-12-10-1796861149792.webp?w=700","url":"https://link.coupang.com/a/jOGIQMugCG"},{"num":43,"brand":"닥터브라운","feat":"아기 첫 칫솔","desc":"작은 헤드와 잡기 편한 손잡이","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/10/2026-12-10-1796861263661.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/10/2026-12-10-1796861263661.webp?w=700","url":"https://link.coupang.com/a/jOGJm82G6K"},{"num":44,"brand":"제니튼","feat":"닥터제니 어린이 칫솔","desc":"치과의사가 설립한 전문 브랜드","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/10/2026-12-10-1796861311548.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/10/2026-12-10-1796861311548.webp?w=700","url":"https://link.coupang.com/a/jOGJS2XXi0"},{"num":45,"brand":"닥터노아","feat":"어린이 대나무 칫솔","desc":"대나무 손잡이로 플라스틱 절감","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/30/2026-12-30-1798606672769.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/30/2026-12-30-1798606672769.webp?w=700","url":"https://link.coupang.com/a/jOGKyTFfiK"},{"num":46,"brand":"오랄비","feat":"스테이지스 어린이 칫솔","desc":"연령별 구성과 캐릭터 디자인","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/10/2026-12-10-1796861631122.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/10/2026-12-10-1796861631122.webp?w=700","url":"https://link.coupang.com/a/jOGK8gLEGq"},{"num":47,"brand":"메디안","feat":"365데이즈 스텝2","desc":"3~5세 · 이중미세모 12개","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/30/2026-12-30-1798606862797.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/30/2026-12-30-1798606862797.webp?w=700","url":"https://link.coupang.com/a/jTzyrPBW6C"},{"num":48,"brand":"래디어스","feat":"토츠 유아 칫솔","desc":"18개월~7세 · 부드러운 모","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/30/2026-12-30-1798606816514.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/30/2026-12-30-1798606816514.webp?w=700","url":"https://link.coupang.com/a/jTzzi6dyEu"}]},{"id":"teeth-치약","raw":"치약","name":"치약","emoji":"🦷","note":"첫니부터 불소치약 사용을 권장하며, 만 3세 미만은 쌀알 크기, 만 3~6세는 완두콩 크기로 보호자의 지도 아래 사용해 주세요. 제품별 사용 연령 및 주의사항을 반드시 확인해 주세요.","items":[{"num":49,"brand":"코뿔소 (에이카랩스)","feat":"어린이 불소치약","desc":"치과의사 운영 및 충치 예방 중심","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/10/2026-12-10-1796924079199.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/10/2026-12-10-1796924079199.webp?w=700","url":"https://link.coupang.com/a/jOGLG8fxKu"},{"num":50,"brand":"제니튼","feat":"닥터제니 어린이 치약","desc":"치과의사가 설립한 구강 전문 브랜드","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/10/2026-12-10-1796924117621.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/10/2026-12-10-1796924117621.webp?w=700","url":"https://link.coupang.com/a/jOGMaz20OG"},{"num":51,"brand":"닥터노아","feat":"어린이 치약","desc":"지속 가능한 친환경 구강관리","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/10/2026-12-10-1796924182324.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/10/2026-12-10-1796924182324.webp?w=700","url":"https://link.coupang.com/a/jOGMFQW33s"},{"num":52,"brand":"조르단","feat":"스텝 어린이 치약","desc":"오랜 역사와 성장 단계별 설계","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/10/2026-12-10-1796924404100.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/10/2026-12-10-1796924404100.webp?w=700","url":"https://link.coupang.com/a/jOGNaxH9dQ"},{"num":53,"brand":"루치펠로","feat":"키즈 치약","desc":"즐거운 양치 경험과 프리미엄 디자인","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/10/2026-12-10-1796924455172.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/10/2026-12-10-1796924455172.webp?w=700","url":"https://link.coupang.com/a/jOGNJtYTEi"},{"num":54,"brand":"블랑키즐","feat":"어린이 불소치약","desc":"어린이 충치 예방 중심 제품 구성","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/10/2026-12-10-1796924496865.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/10/2026-12-10-1796924496865.webp?w=700","url":"https://link.coupang.com/a/jOGOio1k0i"},{"num":55,"brand":"케이맘 (마더케이)","feat":"어린이 불소치약","desc":"영유아 전문 육아용품 라인업","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/10/2026-12-10-1796924679509.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/10/2026-12-10-1796924679509.webp?w=700","url":"https://link.coupang.com/a/jOGOR5r6su"},{"num":56,"brand":"예꼬맘","feat":"단계별 어린이 치약","desc":"성장 단계별 구강관리 제품","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/10/2026-12-10-1796924743092.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/10/2026-12-10-1796924743092.webp?w=700","url":"https://link.coupang.com/a/jOGPtZ2mAK"},{"num":57,"brand":"바를","feat":"무향 불소치약","desc":"향에 민감한 아이를 위한 무향","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/30/2026-12-30-1798607293535.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/30/2026-12-30-1798607293535.webp?w=700","url":"https://link.coupang.com/a/jOGP6TEnGS"},{"num":58,"brand":"페리오 키즈","feat":"어린이 치약","desc":"사용하기 편리한 펌핑형 제품","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/10/2026-12-10-1796925105726.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/10/2026-12-10-1796925105726.webp?w=700","url":"https://link.coupang.com/a/jOGQAmlISO"},{"num":59,"brand":"2080","feat":"키즈크리닉 3스텝 치약","desc":"단계별 불소치약 · 메론향 6개입","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/30/2026-12-30-1798607623874.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/30/2026-12-30-1798607623874.webp?w=700","url":"https://link.coupang.com/a/jTzAgkqao8"},{"num":60,"brand":"벨레다","feat":"어린이 치약","desc":"천연 유기농 · 무불소 어린이 치약","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/30/2026-12-30-1798607566911.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/30/2026-12-30-1798607566911.webp?w=700","url":"https://link.coupang.com/a/jTzA0N1lsW"}]}]},{"id":"skin","emoji":"🧴","name":"스킨·바스","sections":[{"id":"skin-로션·크림","raw":"아기 로션·크림","name":"로션·크림","emoji":"🧴","note":null,"items":[{"num":88,"brand":"아토팜","feat":"MLE 크림·로션","desc":"민감피부 보습 장벽 · MLE 기술","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/28/2026-12-28-1798480122446.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/28/2026-12-28-1798480122446.webp?w=700","url":"https://link.coupang.com/a/jRaWcL9FjU"},{"num":89,"brand":"일리윤","feat":"세라마이드 아토","desc":"무향·7무첨가 온가족 저자극","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/28/2026-12-28-1798480157938.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/28/2026-12-28-1798480157938.webp?w=700","url":"https://link.coupang.com/a/jRaXG99Zam"},{"num":90,"brand":"몽디에스","feat":"아토 로션·크림","desc":"무향 · 세라마이드 6종 펌프형","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/28/2026-12-28-1798480194767.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/28/2026-12-28-1798480194767.webp?w=700","url":"https://link.coupang.com/a/jRaYHXlq8G"},{"num":91,"brand":"궁중비책","feat":"모이스처 로션","desc":"72시간 보습 장벽 · 파우더 향","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/28/2026-12-28-1798480365128.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/28/2026-12-28-1798480365128.webp?w=700","url":"https://link.coupang.com/a/jRaZOjYtuC"},{"num":92,"brand":"무스텔라","feat":"이드라 베베","desc":"식물성 97% · 신생아 데일리","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/28/2026-12-28-1798480400457.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/28/2026-12-28-1798480400457.webp?w=700","url":"https://link.coupang.com/a/jRa03xIEqO"},{"num":93,"brand":"세타필 베이비","feat":"데일리 로션","desc":"순한 대용량 펌프 · 가벼운 제형","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/28/2026-12-28-1798480437924.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/28/2026-12-28-1798480437924.webp?w=700","url":"https://link.coupang.com/a/jRa14eNBEi"},{"num":94,"brand":"그린핑거","feat":"촉촉한 자연보습","desc":"올리브오일·시어버터 500ml","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/28/2026-12-28-1798480591527.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/28/2026-12-28-1798480591527.webp?w=700","url":"https://link.coupang.com/a/jRa3eakkyy"},{"num":95,"brand":"아비노베이비","feat":"데일리 모이스춰 로션","desc":"프리바이오틱 귀리 · 354ml","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/30/2026-12-30-1798609695165.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/30/2026-12-30-1798609695165.webp?w=700","url":"https://link.coupang.com/a/jTzGPPepmm"},{"num":96,"brand":"에스트라","feat":"아토베리어365 크림 플러스","desc":"세라마이드 장벽 크림 · 90ml","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/30/2026-12-30-1798609652276.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/30/2026-12-30-1798609652276.webp?w=700","url":"https://link.coupang.com/a/jTzHH2kEyi"}]},{"id":"skin-샴푸·바디워시","raw":"아기 샴푸·바디워시","name":"샴푸·바디워시","emoji":"🛁","note":null,"items":[{"num":115,"brand":"폴메디슨","feat":"키즈 아토 바스앤샴푸","desc":"1.077L 대용량 · pH 5.58 약산성","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/30/2026-12-30-1798591148387.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/30/2026-12-30-1798591148387.webp?w=700","url":"https://link.coupang.com/a/jTindqtclg"},{"num":116,"brand":"밀크바오밥","feat":"베이비앤키즈 바디워시","desc":"500ml · 약산성 식물유래 세정","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/30/2026-12-30-1798591103446.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/30/2026-12-30-1798591103446.webp?w=700","url":"https://link.coupang.com/a/jTin7hnAWq"},{"num":117,"brand":"존슨즈베이비","feat":"탑투토 베이비 바스","desc":"500ml · 노모어티어즈 티어프리","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/30/2026-12-30-1798591054481.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/30/2026-12-30-1798591054481.webp?w=700","url":"https://link.coupang.com/a/jTioVIsZPw"},{"num":118,"brand":"닥터바이오","feat":"에코 올인원 클렌저","desc":"500g · 비건 인증 3in1","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/30/2026-12-30-1798591396152.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/30/2026-12-30-1798591396152.webp?w=700","url":"https://link.coupang.com/a/jTipMyHa8a"},{"num":119,"brand":"베비언스","feat":"리틀카카오 헤어앤바디","desc":"1L 대용량 · 프로바이오틱스 2종","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/30/2026-12-30-1798591348835.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/30/2026-12-30-1798591348835.webp?w=700","url":"https://link.coupang.com/a/jTiqGPaV0C"},{"num":120,"brand":"닥터아토","feat":"애플 사이다 비니거 샴푸","desc":"267ml · 비니거 5,000ppm 약산성","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/30/2026-12-30-1798591298333.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/30/2026-12-30-1798591298333.webp?w=700","url":"https://link.coupang.com/a/jTirF2Lc3o"},{"num":121,"brand":"아이보들","feat":"탑투토 올인원 워시","desc":"300ml · 귀리 추출물 3in1","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/30/2026-12-30-1798591516397.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/30/2026-12-30-1798591516397.webp?w=700","url":"https://link.coupang.com/a/jTisASxVC0"},{"num":122,"brand":"피지오겔","feat":"베이비 탑투토 워시","desc":"약산성 pH5 · 300ml 무향","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/30/2026-12-30-1798610927433.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/30/2026-12-30-1798610927433.webp?w=700","url":"https://link.coupang.com/a/jTzNxQ1LmS"},{"num":123,"brand":"닥터브로너스","feat":"베이비 캐스틸 솝","desc":"950ml 대용량 · 무향 캐스틸","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/30/2026-12-30-1798610875409.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/30/2026-12-30-1798610875409.webp?w=700","url":"https://link.coupang.com/a/jTzOoSkiJ2"}]}]},{"id":"meal","emoji":"🥄","name":"식사·수면","sections":[{"id":"meal-빨대컵","raw":"빨대컵","name":"빨대컵","emoji":"🥤","note":null,"items":[{"num":61,"brand":"퍼기","feat":"처음 쓰는 말랑 빨대컵","desc":"버튼으로 물 올려 연습, 드링킹 뚜껑 포함","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/27/2026-12-27-1798347136255.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/27/2026-12-27-1798347136255.webp?w=700","url":"https://link.coupang.com/a/jOFDDRlUpU"},{"num":62,"brand":"그로미미","feat":"PPSU 다크시리즈","desc":"1·2단계 빨대·대롱 단품 교체로 오래 사용","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/27/2026-12-27-1798347185520.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/27/2026-12-27-1798347185520.webp?w=700","url":"https://link.coupang.com/a/jOFEOe34RU"},{"num":63,"brand":"유비맘","feat":"시그니처 빨대컵","desc":"역류방지 디스크·회전 손잡이, 원터치캡 별매","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/27/2026-12-27-1798347254801.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/27/2026-12-27-1798347254801.webp?w=700","url":"https://link.coupang.com/a/jOFFPx8XFk"},{"num":64,"brand":"에디슨","feat":"리틀러브 원터치컵","desc":"원터치 뚜껑, 어깨끈 추가로 외출용 활용","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/27/2026-12-27-1798347518015.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/27/2026-12-27-1798347518015.webp?w=700","url":"https://link.coupang.com/a/jOFG0Sqlcy"},{"num":65,"brand":"마더케이","feat":"허그 보온보냉컵","desc":"스텐 본체, 일반·추 빨대 리필 선택 가능","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/27/2026-12-27-1798347474271.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/27/2026-12-27-1798347474271.webp?w=700","url":"https://link.coupang.com/a/jOFH4D3imG"},{"num":66,"brand":"티지엠","feat":"호박단지컵","desc":"국내 자체 공장 제조, 올실리콘·양손 손잡이","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/27/2026-12-27-1798347431700.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/27/2026-12-27-1798347431700.webp?w=700","url":"https://link.coupang.com/a/jOFJgPS1ca"},{"num":67,"brand":"베베픽","feat":"PPSU 손잡이컵","desc":"젖병·스파우트·빨대컵 호환 전환","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/27/2026-12-27-1798347667559.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/27/2026-12-27-1798347667559.webp?w=700","url":"https://link.coupang.com/a/jOFKuY13JY"},{"num":68,"brand":"비박스","feat":"스스로 첫 빨대컵","desc":"움직이는 추빨대, 교체빨대·세척솔 별매","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/27/2026-12-27-1798347624536.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/27/2026-12-27-1798347624536.webp?w=700","url":"https://link.coupang.com/a/jOFLCqjZQq"},{"num":69,"brand":"릿첼","feat":"AQ 스트로 머그","desc":"200ml · 손잡이 빨대컵","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/30/2026-12-30-1798607989184.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/30/2026-12-30-1798607989184.webp?w=700","url":"https://link.coupang.com/a/jTzBXWAis0"}]},{"id":"meal-낮잠이불","raw":"낮잠이불","name":"낮잠이불","emoji":"🛏️","note":null,"items":[{"num":70,"brand":"포몽드","feat":"리버시블 양면 낮잠이불","desc":"일체형·분리형·토퍼까지 형태 선택 가능","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/27/2026-12-27-1798351024952.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/27/2026-12-27-1798351024952.webp?w=700","url":"https://link.coupang.com/a/jOFumMBzX2"},{"num":71,"brand":"아리베베","feat":"드라이 분리형 낮잠이불","desc":"가볍고 건조기 사용 가능해 세탁 부담↓","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/27/2026-12-27-1798351024064.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/27/2026-12-27-1798351024064.webp?w=700","url":"https://link.coupang.com/a/jOFwEANIWW"},{"num":72,"brand":"롤베이비","feat":"소프트피치 분리형","desc":"필요한 구성 선택, 방수가방 추가 가능","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/27/2026-12-27-1798351023051.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/27/2026-12-27-1798351023051.webp?w=700","url":"https://link.coupang.com/a/jOFyCxTtSe"},{"num":73,"brand":"도노도노","feat":"모달·인견 양면 세트","desc":"계절별 뒤집어 사용, 베개솜 조절 가능","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/27/2026-12-27-1798351034743.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/27/2026-12-27-1798351034743.webp?w=700","url":"https://link.coupang.com/a/jOFAe8v8ZE"},{"num":74,"brand":"베베누보","feat":"듀라론·모달 양면 세트","desc":"이름표·방수 파우치까지 함께 준비 가능","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/27/2026-12-27-1798351033861.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/27/2026-12-27-1798351033861.webp?w=700","url":"https://link.coupang.com/a/jOFBlhWXf2"},{"num":75,"brand":"보떼하우스","feat":"일체형·분리형 낮잠이불","desc":"사계절 면·일체형 등 낮잠이불 브랜드 모음","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/27/2026-12-27-1798351032542.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/27/2026-12-27-1798351032542.webp?w=700","url":"https://link.coupang.com/a/jOJgSQ5vIy"},{"num":76,"brand":"사가","feat":"몽에뜨왈 낮잠이불","desc":"이불·패드·베개 단품 판매로 교체 편리","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/27/2026-12-27-1798351036246.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/27/2026-12-27-1798351036246.webp?w=700","url":"https://link.coupang.com/a/jOKsFdQpMq"},{"num":77,"brand":"아이자리","feat":"키즈케어 어린이집 낮잠이불","desc":"가성비 일체형 · 사계절 낮잠이불","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/30/2026-12-30-1798608752805.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/30/2026-12-30-1798608752805.webp?w=700","url":"https://link.coupang.com/a/jTzC0wkn80"},{"num":78,"brand":"아띠래빗","feat":"양면 사계절 낮잠이불","desc":"양면 사계절 · 일체형 낮잠이불","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/30/2026-12-30-1798608698692.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/30/2026-12-30-1798608698692.webp?w=700","url":"https://link.coupang.com/a/jTzDWQkp8S"}]},{"id":"meal-턱받이","raw":"이유식 턱받이","name":"턱받이","emoji":"🍽️","note":null,"items":[{"num":79,"brand":"퍼기","feat":"미피 이지버클 턱받이","desc":"실리콘 이유식용품, 버클형부터 자기주도까지","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/27/2026-12-27-1798390485544.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/27/2026-12-27-1798390485544.webp?w=700","url":"https://link.coupang.com/a/jPr4SpE32q"},{"num":80,"brand":"베이비뵨","feat":"베이비 빕","desc":"베이비 빕·스몰 빕·스타팅세트로 이어지는 구성","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/27/2026-12-27-1798390526713.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/27/2026-12-27-1798390526713.webp?w=700","url":"https://link.coupang.com/a/jPr6CLpODc"},{"num":81,"brand":"몽키버니","feat":"돌돌포켓 실리콘 턱받이","desc":"돌돌포켓 실리콘 턱받이+전용 케이스, 1·2개","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/27/2026-12-27-1798390578475.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/27/2026-12-27-1798390578475.webp?w=700","url":"https://link.coupang.com/a/jPr7QCEGtw"},{"num":82,"brand":"아이주","feat":"식탁일체형 긴팔 오픈형","desc":"포켓·링크빕·식탁일체형까지 자기주도 라인","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/27/2026-12-27-1798390905419.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/27/2026-12-27-1798390905419.webp?w=700","url":"https://link.coupang.com/a/jPr84JZw4a"},{"num":83,"brand":"오우아스튜디오","feat":"2way 지퍼형 턱받이","desc":"식탁일체형 2way 지퍼형, 포켓·테리빕까지","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/27/2026-12-27-1798390951245.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/27/2026-12-27-1798390951245.webp?w=700","url":"https://link.coupang.com/a/jPsapFhdYa"},{"num":84,"brand":"노르디코","feat":"로로 턱받이","desc":"로로·킨더 세트부터 국내산 식탁일체형까지","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/27/2026-12-27-1798390990519.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/27/2026-12-27-1798390990519.webp?w=700","url":"https://link.coupang.com/a/jPsbD9nvpc"},{"num":85,"brand":"잼먹","feat":"2중방수 일회용 턱받이","desc":"2중방수 일회용부터 자기주도 방수 턱받이까지","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/27/2026-12-27-1798391177432.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/27/2026-12-27-1798391177432.webp?w=700","url":"https://link.coupang.com/a/jPsdJFNFRc"},{"num":86,"brand":"범킨스","feat":"긴팔 방수 턱받이","desc":"가볍게 마르는 방수 긴팔 턱받이","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/30/2026-12-30-1798609296339.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/30/2026-12-30-1798609296339.webp?w=700","url":"https://link.coupang.com/a/jTzEKwti0a"},{"num":87,"brand":"따블리에","feat":"실리콘 이유식 턱받이","desc":"KC인증 실리콘 · 2종 세트","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/30/2026-12-30-1798609243512.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/30/2026-12-30-1798609243512.webp?w=700","url":"https://link.coupang.com/a/jTzFGMb5ci"}]}]},{"id":"clothes","emoji":"🧥","name":"의류·방한복","sections":[{"id":"clothes-등원룩","raw":"어린이집 등원룩","name":"등원룩","emoji":"👕","note":null,"items":[{"num":97,"brand":"삠뽀요","feat":"포인 벨로아","desc":"도톰 벨로아 · 90~130호","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/28/2026-12-28-1798497181056.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/28/2026-12-28-1798497181056.webp?w=700","url":"https://link.coupang.com/a/jRvzms3N80"},{"num":98,"brand":"코디아이","feat":"비비드팝","desc":"겉·안 양기모 상하복","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/28/2026-12-28-1798497436474.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/28/2026-12-28-1798497436474.webp?w=700","url":"https://link.coupang.com/a/jRvAhNsSUS"},{"num":99,"brand":"오즈키즈","feat":"모구모구","desc":"전체 기모 와이드핏 · 100~140호","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/28/2026-12-28-1798497590630.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/28/2026-12-28-1798497590630.webp?w=700","url":"https://link.coupang.com/a/jRvBfNDHEq"},{"num":100,"brand":"월튼키즈","feat":"코지 플로라플리스","desc":"크림 플리스 세트 · 120호","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/28/2026-12-28-1798497951379.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/28/2026-12-28-1798497951379.webp?w=700","url":"https://link.coupang.com/a/jRvB5k6SZg"},{"num":101,"brand":"유라비","feat":"브리프스 기모","desc":"국내생산 기모 세트 · 리뷰 430+","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/28/2026-12-28-1798497872219.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/28/2026-12-28-1798497872219.webp?w=700","url":"https://link.coupang.com/a/jRvCZYvQ0O"},{"num":102,"brand":"바브키즈","feat":"내추럴 기모","desc":"국내생산 · 9~19호 주니어","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/28/2026-12-28-1798497810038.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/28/2026-12-28-1798497810038.webp?w=700","url":"https://link.coupang.com/a/jRvDLH1dAG"},{"num":103,"brand":"보누맘","feat":"기모 후라이스","desc":"기모 내의 실내복 · 90~160호","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/28/2026-12-28-1798498151618.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/28/2026-12-28-1798498151618.webp?w=700","url":"https://link.coupang.com/a/jRvEyNqNNc"},{"num":104,"brand":"젤리스푼","feat":"피너츠 스누피 포켓 상하복","desc":"피너츠 스누피 포켓 상하복 세트","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/30/2026-12-30-1798610095776.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/30/2026-12-30-1798610095776.webp?w=700","url":"https://link.coupang.com/a/jTzJOmws3w"},{"num":105,"brand":"리틀래빗","feat":"디즈니 기모 데일 상하","desc":"디즈니 기모 상하 바지 세트","img":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/30/2026-12-30-1798610047245.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2026/12/30/2026-12-30-1798610047245.webp?w=700","url":"https://link.coupang.com/a/jTzKOOjkPY"}]},{"id":"clothes-겨울 방한복·패딩","raw":"유아 겨울 방한복·패딩","name":"겨울 방한복·패딩","emoji":"🧥","note":null,"items":[{"num":133,"brand":"유니프랜드","feat":"피치웜 기모9부","desc":"9부 피치기모 · 상하 한 세트","img":"https://d13k46lqgoj3d6.cloudfront.net/2027/1/1/2027-1-1-1798768365273.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2027/1/1/2027-1-1-1798768365273.webp?w=700","url":"https://link.coupang.com/a/jWH8sldb2q"},{"num":134,"brand":"에뜨와","feat":"뉴이지 ST 슬림내의 세트","desc":"부드러운 슬림내의 · 선물 포장","img":"https://d13k46lqgoj3d6.cloudfront.net/2027/1/1/2027-1-1-1798768320864.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2027/1/1/2027-1-1-1798768320864.webp?w=700","url":"https://link.coupang.com/a/jWH9pU1JU4"},{"num":135,"brand":"아가방","feat":"슈크림하트웜 보온 세트","desc":"하트웜 내의 · 보온 상하세트","img":"https://d13k46lqgoj3d6.cloudfront.net/2027/1/1/2027-1-1-1798768275088.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2027/1/1/2027-1-1-1798768275088.webp?w=700","url":"https://link.coupang.com/a/jWIakD3Ms0"},{"num":136,"brand":"스파오키즈","feat":"하이브리드 푸퍼","desc":"가벼운 하이브리드 푸퍼","img":"https://d13k46lqgoj3d6.cloudfront.net/2027/1/1/2027-1-1-1798768665487.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2027/1/1/2027-1-1-1798768665487.webp?w=700","url":"https://link.coupang.com/a/jWIbgotWge"},{"num":137,"brand":"베네통키즈","feat":"파스텔 플리스 장갑","desc":"손목 시보리 · 터치 패치 장갑","img":"https://d13k46lqgoj3d6.cloudfront.net/2027/1/1/2027-1-1-1798768608637.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2027/1/1/2027-1-1-1798768608637.webp?w=700","url":"https://link.coupang.com/a/jWIcjuGjIa"},{"num":138,"brand":"네파키즈","feat":"방한 패딩부츠","desc":"180~240 사이즈 · 양털 방한부츠","img":"https://d13k46lqgoj3d6.cloudfront.net/2027/1/1/2027-1-1-1798768561836.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2027/1/1/2027-1-1-1798768561836.webp?w=700","url":"https://link.coupang.com/a/jWIdbA9LX2","detail":{"kicker":"추천 포인트","chips":["★4.8 · 리뷰 626","31% 할인 54,000원","로켓배송","180~240 사이즈","양털 안감","3종 택1"],"lead":"180~240 사이즈로 폭이 넓고 양털 안감을 댄 네파키즈 방한 패딩부츠(KJGEC30)입니다. 2027-01-01 확인 기준 정가 79,000원에서 31% 할인된 54,000원에 로켓배송으로 팔리고 있고, ★4.8 · 리뷰 626개가 달린 상품입니다.","sections":[{"h":"가격 · 배송 (2027-01-01 확인 기준)","list":["54,000원 — 정가 79,000원에서 31% 할인","로켓배송","역대 최저가는 44,900원(2026-12-16)으로, 지금 가격은 최저가보다 조금 높은 편입니다.","다른 옵션 상품은 49,900원 · ★4.8 · 리뷰 626에 소개되어 있습니다."]},{"h":"사이즈 · 특징","list":["네파키즈 아동용 방한 패딩부츠 KJGEC30 · 230 블랙 옵션 기준 가격과 리뷰","사이즈 180~240 — 폭이 넓어 형제·연령대별로 고르기 좋음(무신사·CJ온스타일)","양털 안감의 방한 패딩부츠, 3종 중 1종 선택 — 겨울 등원·야외용","아웃도어 브랜드 네파(NEPA)의 키즈 라인 '네파키즈'"]},{"h":"평점 · 리뷰","list":["★4.8 · 리뷰 626개 (2027-01-01 굿Buy, 230 블랙 옵션 기준)","무신사 기준 동일 모델 ★4.7"]},{"h":"같은 브랜드 다른 상품","list":["네파키즈 윈터 플로우 롱 덕다운 자켓 KM72058 — 정가 279,000원 → 약 89,400원(67% 할인), ★4.7 · 리뷰 65, 역대 최저가"]},{"h":"구매 전 체크포인트","box":true,"list":["가격·리뷰 수는 230 블랙 옵션 기준이며, 사이즈·색상 옵션에 따라 가격이 달라질 수 있어요.","가격·재고는 자주 바뀌니 결제 전에 아래 '쿠팡에서 상품·옵션 보기'에서 한 번 더 확인해 주세요.","3종 중 고르는 상품이라 주문 전에 옵션을 확인해 주세요."]}],"note":"2027-01-01 굿Buy·무신사·CJ온스타일 등에서 확인한 가격·평점·옵션 정보입니다. 가격은 실시간으로 바뀔 수 있습니다."}},{"num":139,"brand":"밀크마일","feat":"크리미 래빗 롱코트","desc":"마이크로젤 충전재 롱코트","img":"https://d13k46lqgoj3d6.cloudfront.net/2027/1/1/2027-1-1-1798768880596.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2027/1/1/2027-1-1-1798768880596.webp?w=700","url":"https://link.coupang.com/a/jWId75EXMi"},{"num":140,"brand":"몰리멜리","feat":"스트로베리 패딩 점퍼","desc":"딸기 패턴 · 패딩 점퍼","img":"https://d13k46lqgoj3d6.cloudfront.net/2027/1/1/2027-1-1-1798768834408.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2027/1/1/2027-1-1-1798768834408.webp?w=700","url":"https://link.coupang.com/a/jWIe4CEuhU"},{"num":141,"brand":"뉴발란스키즈","feat":"에센셜 숏 다운점퍼","desc":"솜털 80% · 숏 다운점퍼","img":"https://d13k46lqgoj3d6.cloudfront.net/2027/1/1/2027-1-1-1798768789767.webp?w=300","imgL":"https://d13k46lqgoj3d6.cloudfront.net/2027/1/1/2027-1-1-1798768789767.webp?w=700","url":"https://link.coupang.com/a/jWIf1aljZ6"}]}]}]};
+
+  var app = document.getElementById('app');
+  var CHEV = '<svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M5.5 9l6.5 6.5L18.5 9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); };
+  function hl(text, terms) {
+    var s = String(text == null ? '' : text);
+    if (!terms.length) return esc(s);
+    var re = new RegExp(terms.map(function (t) { return t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('|'), 'gi');
+    var out = '', last = 0, m;
+    while ((m = re.exec(s)) !== null) {
+      if (m.index === re.lastIndex) re.lastIndex++;
+      out += esc(s.slice(last, m.index)) + '<mark>' + esc(m[0]) + '</mark>';
+      last = m.index + m[0].length;
+    }
+    return out + esc(s.slice(last));
+  }
+  var tabsEl = document.getElementById('tabs');
+  var searchInput = document.getElementById('q');
+  var searchBox = document.getElementById('searchBox');
+  var svTitle = document.getElementById('svTitle');
+  var svBody = document.getElementById('svBody');
+  var state = { tab: 'all', q: '' };
+
+  function setTab(id) {
+    state.tab = id;
+    app.setAttribute('data-tab', id);
+    Array.prototype.forEach.call(document.querySelectorAll('.tab'), function (t) {
+      var on = t.getAttribute('data-tab') === id;
+      t.classList.toggle('active', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.group'), function (g) {
+      g.classList.toggle('active', g.getAttribute('data-group') === id);
+    });
+    var tb = document.querySelector('.tab[data-tab="' + id + '"]');
+    if (tb && tb.scrollIntoView) tb.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    window.scrollTo(0, 0);
+  }
+  function clearSearch() {
+    searchInput.value = '';
+    state.q = '';
+    app.classList.remove('searching');
+    searchBox.classList.remove('has-q');
+    svBody.innerHTML = '';
+  }
+  tabsEl.addEventListener('click', function (e) {
+    var t = e.target.closest('.tab');
+    if (!t) return;
+    if (searchInput.value) clearSearch();
+    setTab(t.getAttribute('data-tab'));
+  });
+  document.getElementById('clrBtn').addEventListener('click', function () { clearSearch(); searchInput.focus(); });
+  document.addEventListener('click', function (e) {
+    var rb = e.target.closest('.region-bar');
+    if (rb) {
+      var g = rb.closest('.group');
+      var open = g.classList.toggle('open');
+      rb.setAttribute('aria-expanded', open ? 'true' : 'false');
+      return;
+    }
+    var sh = e.target.closest('.sec-head');
+    if (sh && !sh.classList.contains('static')) {
+      var sec = sh.closest('.section');
+      var o = sec.classList.toggle('open');
+      sh.setAttribute('aria-expanded', o ? 'true' : 'false');
+    }
+  });
+  searchInput.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { clearSearch(); }
+  });
+
+  // ---- bottom sheet (detail popup) ----
+  var sheetRoot = document.getElementById('sheetRoot');
+  var sheetEl = document.getElementById('sheet');
+  var sheetScroll = document.getElementById('sheetScroll');
+  var sheetCta = document.getElementById('sheetCta');
+  var sheetCloseBtn = document.getElementById('sheetClose');
+  var sheetGrip = document.getElementById('sheetGrip');
+  var sheetDim = document.getElementById('sheetDim');
+  var SHEET_ITEMS = {};
+  var sheetState = { open: false, lastFocus: null, key: null };
+  (function () {
+    var groups = DATA.groups || DATA.categories || [];
+    groups.forEach(function (g) {
+      g.sections.forEach(function (s) {
+        s.items.forEach(function (it, i) {
+          var k = g.id + '/' + s.id + '/' + i;
+          it._key = k;
+          SHEET_ITEMS[k] = { g: g, s: s, it: it, i: i };
+        });
+      });
+    });
+  })();
+  function sheetLock(on) {
+    document.documentElement.classList.toggle('sheet-lock', on);
+    document.body.classList.toggle('sheet-lock', on);
+  }
+  function openSheet(key) {
+    var c = SHEET_ITEMS[key];
+    if (!c || sheetState.open) return;
+    var vm = buildSheet(c);
+    sheetScroll.innerHTML = vm.html;
+    sheetCta.setAttribute('href', c.it.url);
+    sheetCta.innerHTML = esc(vm.cta) + ' <span class="arr" aria-hidden="true">&rarr;</span>';
+    sheetScroll.scrollTop = 0;
+    sheetEl.style.transform = '';
+    sheetRoot.removeAttribute('inert');
+    sheetRoot.classList.add('open');
+    sheetState.open = true;
+    sheetState.key = key;
+    sheetState.lastFocus = document.activeElement;
+    sheetLock(true);
+    setTimeout(function () {
+      if (sheetState.open) { try { sheetCloseBtn.focus({ preventScroll: true }); } catch (e) {} }
+    }, 30);
+  }
+  function closeSheet() {
+    if (!sheetState.open) return;
+    sheetState.open = false;
+    sheetRoot.classList.remove('open', 'dragging');
+    sheetEl.style.transform = '';
+    sheetLock(false);
+    var lf = sheetState.lastFocus;
+    sheetState.lastFocus = null;
+    sheetState.key = null;
+    if (lf && lf.focus && document.contains(lf)) { try { lf.focus({ preventScroll: true }); } catch (e) {} }
+    sheetRoot.setAttribute('inert', '');
+  }
+  sheetDim.addEventListener('click', closeSheet);
+  sheetCloseBtn.addEventListener('click', closeSheet);
+  document.addEventListener('keydown', function (e) {
+    if (sheetState.open && (e.key === 'Escape' || e.key === 'Esc')) { e.preventDefault(); closeSheet(); }
+  });
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var card = t.closest('a.card');
+    if (!card || e.defaultPrevented) return;
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (typeof e.button === 'number' && e.button !== 0) return;
+    var key = card.getAttribute('data-k');
+    if (!key || !SHEET_ITEMS[key]) return;
+    e.preventDefault();
+    openSheet(key);
+  });
+  // drag the top grip down to close
+  (function () {
+    var drag = null;
+    sheetGrip.addEventListener('pointerdown', function (e) {
+      if (!sheetState.open) return;
+      if (e.target && e.target.closest && e.target.closest('.sheet-x')) return;
+      drag = { id: e.pointerId, y: e.clientY, dy: 0, t: Date.now() };
+      sheetRoot.classList.add('dragging');
+      try { sheetGrip.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+    sheetGrip.addEventListener('pointermove', function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      drag.dy = Math.max(0, e.clientY - drag.y);
+      sheetEl.style.transform = 'translateY(' + drag.dy + 'px)';
+    });
+    function endDrag(e) {
+      if (!drag) return;
+      if (e && e.pointerId !== undefined && e.pointerId !== drag.id) return;
+      var d = drag;
+      drag = null;
+      sheetRoot.classList.remove('dragging');
+      sheetEl.style.transform = '';
+      if (d.dy > 96 || (d.dy > 36 && Date.now() - d.t < 240)) closeSheet();
+    }
+    sheetGrip.addEventListener('pointerup', endDrag);
+    sheetGrip.addEventListener('pointercancel', endDrag);
+  })();
+
+  // index for live search
+  DATA.categories.forEach(function (g) {
+    g.total = 0;
+    g.sections.forEach(function (s) {
+      s.items.forEach(function (it) {
+        it._hay = [g.name, s.name, it.brand, it.feat, it.desc || '', it.num].join(' ').toLowerCase();
+      });
+      g.total += s.items.length;
+    });
+  });
+  var TOTAL = DATA.categories.reduce(function (n, g) { return n + g.total; }, 0);
+
+  function cardHTML(it) {
+    return '<a class="card" data-k="' + esc(it._key) + '" href="' + esc(it.url) + '" target="_blank" rel="sponsored nofollow noopener" aria-haspopup="dialog">'
+      + '<div class="thumb"><img src="' + esc(it.img) + '" alt="' + esc(it.brand + ' ' + it.feat) + '" loading="lazy" decoding="async">'
+      + '<span class="num" aria-hidden="true">' + it.num + '</span></div>'
+      + '<div class="c-title"><span class="brand">' + esc(it.brand) + '</span> : ' + esc(it.feat) + '</div>'
+      + '<div class="c-desc">' + esc(it.desc) + '</div></a>';
+  }
+  function cardHTMLHL(it, terms) {
+    return '<a class="card" data-k="' + esc(it._key) + '" href="' + esc(it.url) + '" target="_blank" rel="sponsored nofollow noopener" aria-haspopup="dialog">'
+      + '<div class="thumb"><img src="' + esc(it.img) + '" alt="' + esc(it.brand + ' ' + it.feat) + '" loading="lazy" decoding="async">'
+      + '<span class="num" aria-hidden="true">' + it.num + '</span></div>'
+      + '<div class="c-title"><span class="brand">' + hl(it.brand, terms) + '</span> : ' + hl(it.feat, terms) + '</div>'
+      + '<div class="c-desc">' + hl(it.desc || '', terms) + '</div></a>';
+  }
+  function spChips(it) {
+    var out = [];
+    String(it.feat || '').split('·').forEach(function (x) { var t = x.trim(); if (t) out.push(t); });
+    return out;
+  }
+  function chipHTML(list) {
+    return list.map(function (x) {
+      return '<span class="sh-chip' + (/^★/.test(x) ? ' star' : '') + '">' + esc(x) + '</span>';
+    }).join('');
+  }
+  function detailHTML(d) {
+    var h = '<div class="sh-kicker">' + esc(d.kicker || '추천 포인트') + '</div>';
+    if (d.lead) h += '<p class="sh-lead">' + esc(d.lead) + '</p>';
+    (d.sections || []).forEach(function (sec) {
+      h += '<div class="sh-sec' + (sec.box ? ' box' : '') + '"><h3>' + esc(sec.h) + '</h3>';
+      if (sec.p) h += '<p>' + esc(sec.p) + '</p>';
+      if (sec.list && sec.list.length) h += '<ul>' + sec.list.map(function (li) { return '<li>' + esc(li) + '</li>'; }).join('') + '</ul>';
+      h += '</div>';
+    });
+    if (d.note) h += '<p class="sh-note">' + esc(d.note) + '</p>';
+    return h;
+  }
+  function buildSheet(c) {
+    var g = c.g, s = c.s, it = c.it, idx = c.i;
+    var d = it.detail || null;
+    var chips = d && d.chips ? d.chips : spChips(it);
+    var title = it.brand + ' : ' + it.feat;
+    var h = '<div class="sh-hero">'
+      + '<img src="' + esc(it.imgL || it.img) + '" alt="' + esc(title) + '" decoding="async">'
+      + '<div class="sh-badges">'
+      + '<span class="sh-badge-num">' + esc(String(it.num)) + '</span>'
+      + '<span class="sh-badge-cat">' + esc(g.name + ' · ' + s.name) + '</span>'
+      + '</div></div>'
+      + '<div class="sh-main">'
+      + '<div class="sh-eyebrow">susupapa.pick · ' + esc(g.name) + '</div>'
+      + '<h2 class="sh-title" id="sheetTitle">' + esc(title) + '</h2>'
+      + (chips.length ? '<div class="sh-chips">' + chipHTML(chips) + '</div>' : '')
+      + '<div class="sh-body">';
+    if (d) {
+      h += detailHTML(d);
+    } else {
+      h += '<div class="sh-kicker">상세 안내</div>'
+        + '<p class="sh-lead">' + esc(it.desc) + '</p>'
+        + '<dl class="sh-facts">'
+        + '<dt>브랜드</dt><dd>' + esc(it.brand) + '</dd>'
+        + '<dt>카테고리</dt><dd>' + esc(g.emoji + ' ' + g.name + ' › ' + s.name) + '</dd>'
+        + '<dt>번호</dt><dd>' + esc(it.num + '번 · ' + s.name + ' ' + s.items.length + '개 중 ' + (idx + 1) + '번째') + '</dd>'
+        + '</dl>'
+        + '<div class="sh-sec box"><h3>구매 전 체크포인트</h3><ul>'
+        + '<li>가격·옵션·재고는 아래 버튼으로 쿠팡에서 확인해 주세요.</li>'
+        + '<li>소개 문구는 인포크에 적힌 설명 그대로 정리했습니다.</li>'
+        + '</ul></div>';
+    }
+    h += '</div></div>';
+    return { html: h, cta: '쿠팡에서 상품·옵션 보기' };
+  }
+  function sectionHTML(g, s, open) {
+    var note = s.note ? '<div class="sec-note">' + esc(s.note) + '</div>' : '';
+    return '<section class="section' + (open ? ' open' : '') + '" data-sec="' + esc(s.id) + '">'
+      + '<button class="sec-head" type="button" aria-expanded="' + open + '" aria-controls="p-' + esc(s.id) + '">'
+      + '<span class="sec-ic" aria-hidden="true">' + s.emoji + '</span>'
+      + '<span class="sec-name">' + esc(s.name) + '</span>'
+      + '<span class="sec-badge">' + s.items.length + '</span>'
+      + '<span class="sec-chev" aria-hidden="true">' + CHEV + '</span></button>'
+      + '<div class="sec-panel" id="p-' + esc(s.id) + '"><div class="sec-inner">'
+      + '<div class="grid">' + s.items.map(cardHTML).join('') + '</div>' + note
+      + '</div></div></section>';
+  }
+  function subText(g) {
+    return g.sections.map(function (s) { return s.name + ' ' + s.items.length; }).join(' · ');
+  }
+  function groupHTML(g) {
+    var openAll = g.sections.length <= 2;
+    var secs = g.sections.map(function (s, i) { return sectionHTML(g, s, openAll || i === 0); }).join('');
+    return '<section class="group" data-group="' + esc(g.id) + '" aria-label="' + esc(g.name) + '">'
+      + '<button class="region-bar" type="button" aria-expanded="false" aria-controls="body-' + esc(g.id) + '">'
+      + '<span class="rb-emoji" aria-hidden="true">' + g.emoji + '</span>'
+      + '<span class="rb-main"><span class="rb-top"><span class="rb-name">' + esc(g.name) + '</span>'
+      + '<span class="rb-count">' + g.total + '개</span></span>'
+      + '<span class="rb-sub">' + esc(subText(g)) + '</span></span>'
+      + '<span class="chev" aria-hidden="true">' + CHEV + '</span></button>'
+      + '<div class="region-body" id="body-' + esc(g.id) + '">' + secs + '</div></section>';
+  }
+
+  document.getElementById('groups').innerHTML = DATA.categories.map(groupHTML).join('');
+  document.getElementById('ovCount').textContent = TOTAL;
+
+  function renderSearch() {
+    var q = state.q;
+    var terms = q.toLowerCase().split(/\s+/).filter(Boolean);
+    var total = 0;
+    var parts = [];
+    DATA.categories.forEach(function (g) {
+      var gcount = 0;
+      var secParts = [];
+      g.sections.forEach(function (s) {
+        var secHay = (g.name + ' ' + s.name).toLowerCase();
+        var secAll = terms.every(function (t) { return secHay.indexOf(t) !== -1; });
+        var hits = secAll ? s.items : s.items.filter(function (it) {
+          return terms.every(function (t) { return it._hay.indexOf(t) !== -1; });
+        });
+        if (!hits.length) return;
+        gcount += hits.length;
+        secParts.push('<section class="section search-sec open">'
+          + '<div class="sec-head static"><span class="sec-ic" aria-hidden="true">' + s.emoji + '</span>'
+          + '<span class="sec-name">' + esc(s.name) + '</span><span class="sec-badge">' + hits.length + '</span></div>'
+          + '<div class="sec-inner"><div class="grid">' + hits.map(function (it) { return cardHTMLHL(it, terms); }).join('') + '</div></div></section>');
+      });
+      if (gcount) {
+        total += gcount;
+        parts.push('<div class="sv-group"><span class="sv-emoji" aria-hidden="true">' + g.emoji + '</span>'
+          + '<span class="sv-gname">' + esc(g.name) + '</span><span class="sv-gcount">' + gcount + '개</span></div>' + secParts.join(''));
+      }
+    });
+    svTitle.innerHTML = '&lsquo;<b>' + esc(q) + '</b>&rsquo; 검색 결과 <b>' + total + '</b>개';
+    if (!total) {
+      svBody.innerHTML = '<div class="empty">&lsquo;<b>' + esc(q) + '</b>&rsquo;에 맞는 육아·살림템이 없어요.<br>브랜드나 제품 이름 일부로 다시 검색해 보세요.</div>';
+    } else {
+      svBody.innerHTML = parts.join('');
+    }
+  }
+
+  function updateSearch() {
+    var q = searchInput.value.trim();
+    state.q = q;
+    var on = q.length > 0;
+    app.classList.toggle('searching', on);
+    searchBox.classList.toggle('has-q', searchInput.value.length > 0);
+    if (on) { renderSearch(); } else { svBody.innerHTML = ''; }
+  }
+  searchInput.addEventListener('input', updateSearch);
+
+  setTab('all');
+})();
+
+</script>
+</body>
+</html>
