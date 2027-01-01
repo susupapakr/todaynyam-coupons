@@ -1,0 +1,26 @@
+{
+  "name": "todaynyam",
+  "short_name": "todaynyam",
+  "description": "todaynyam 홈 화면 바로가기",
+  "lang": "ko",
+  "id": "/todaynyam-coupons/shortcut/todaynyam/",
+  "start_url": "/todaynyam-coupons/shortcut/todaynyam/open.html",
+  "scope": "/todaynyam-coupons/shortcut/todaynyam/",
+  "display": "standalone",
+  "background_color": "#FFFDF6",
+  "theme_color": "#2563EB",
+  "icons": [
+    {
+      "src": "pwa-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "pwa-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

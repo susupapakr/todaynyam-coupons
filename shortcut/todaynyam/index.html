@@ -3,12 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>todaynyam 홈 화면 바로가기 추가</title>
-<meta name="description" content="todaynyam을 휴대폰 홈 화면에 바로가기로 추가하는 방법 — iPhone(Safari)과 Android(Chrome) 3단계 안내.">
+<title>todaynyam 홈 화면에 추가</title>
+<meta name="description" content="todaynyam을(를) 휴대폰 홈 화면에 아이콘으로 추가하는 방법 — 안드로이드 Chrome 1탭 설치, 아이폰 2줄 안내.">
 <meta name="theme-color" content="#2563EB">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="todaynyam">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="pwa-icon-192.png">
+<link rel="apple-touch-icon" href="pwa-icon-192.png">
 <style>
   :root {
     --bg: #FFFDF6;
@@ -16,367 +20,325 @@
     --ink: #1E3A5F;
     --accent: #2563EB;
     --accent-deep: #1D4ED8;
+    --accent-light: #3B82F6;
     --card: #FFFFFF;
     --muted: #5C6E88;
     --line: #D7E4F7;
+    --step-line: #EAF0FA;
+    --hl: #CFE1FF;
+    --body-txt: #33455F;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  [hidden] { display: none !important; }
   html { -webkit-text-size-adjust: 100%; }
   body {
-    font-family: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Roboto", "Malgun Gothic", sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Roboto", "Malgun Gothic", sans-serif;
     background: var(--bg);
     color: var(--ink);
     line-height: 1.55;
     word-break: keep-all;
-    padding: 18px 16px calc(44px + env(safe-area-inset-bottom));
     min-height: 100vh;
+    min-height: 100dvh;
   }
-  .wrap { max-width: 440px; margin: 0 auto; }
+  .wrap {
+    max-width: 440px;
+    margin: 0 auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    padding: 16px 16px calc(22px + env(safe-area-inset-bottom));
+  }
 
-  /* Hero */
+  /* Compact top bar — shown only for iOS and Android in-app modes */
+  .topbar { display: none; align-items: center; justify-content: center; gap: 10px; padding: 2px 4px 16px; }
+  .topbar-ico { width: 38px; height: 38px; border-radius: 11px; overflow: hidden; flex: 0 0 auto; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.14); }
+  .topbar-ico img { width: 100%; height: 100%; display: block; }
+  .topbar-txt { font-size: 15px; font-weight: 600; color: var(--muted); letter-spacing: -0.02em; }
+  .topbar-txt b { font-weight: 800; color: var(--ink); }
+  body.mode-ios .topbar, body.mode-android-inapp .topbar { display: flex; }
+  body.mode-ios .hero, body.mode-android-inapp .hero { display: none; }
+  body.mode-ios .foot, body.mode-android-inapp .foot { display: none; }
+  body.mode-loading .hero { display: none; }
+
+  /* Hero (Android Chrome browser & desktop) */
   .hero {
-    background: linear-gradient(150deg, #2E6BE6 0%, #2563EB 45%, #1E3A5F 100%);
+    background: linear-gradient(150deg, #2E6BE6 0%, var(--accent) 48%, #1E3A5F 100%);
     color: #fff;
     border-radius: 24px;
-    padding: 26px 20px 22px;
+    padding: 24px 20px 20px;
     text-align: center;
     box-shadow: 0 12px 28px rgba(30, 58, 95, 0.22);
-    margin-bottom: 14px;
+    margin-bottom: 16px;
   }
   .app-mark {
-    width: 84px; height: 84px;
-    border-radius: 24px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0 auto 14px;
-    background: rgba(255,255,255,0.14);
-    border: 1.5px solid rgba(255,255,255,0.34);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.18);
+    width: 72px; height: 72px;
+    border-radius: 20px;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 12px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1.5px solid rgba(255, 255, 255, 0.34);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
   }
   .app-mark svg { display: block; }
   .badge {
     display: inline-block;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-    background: rgba(255,255,255,0.20);
-    border: 1px solid rgba(255,255,255,0.28);
-    padding: 4px 12px;
-    border-radius: 999px;
-    margin-bottom: 10px;
+    font-size: 12px; font-weight: 700; letter-spacing: -0.01em;
+    background: rgba(255, 255, 255, 0.20);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    padding: 3px 11px; border-radius: 999px; margin-bottom: 8px;
   }
-  .hero h1 {
-    font-size: 22px;
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    line-height: 1.35;
-  }
-  .hero .sub {
-    font-size: 14px;
-    font-weight: 500;
-    opacity: 0.92;
-    margin-top: 8px;
-  }
+  .hero h1 { font-size: 21px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.35; }
+  .hero .sub { font-size: 13.5px; font-weight: 500; opacity: 0.92; margin-top: 6px; }
   .url-chip {
-    display: inline-block;
-    margin-top: 14px;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0;
-    background: rgba(255,255,255,0.16);
-    border-radius: 999px;
-    padding: 7px 14px;
-    color: #FFFFFF;
-    word-break: break-all;
+    display: inline-block; margin-top: 12px;
+    font-size: 13px; font-weight: 700; letter-spacing: 0;
+    background: rgba(255, 255, 255, 0.16);
+    border-radius: 999px; padding: 6px 14px; color: #fff; word-break: break-all;
   }
 
-  /* Threads in-app browser notice */
-  .warn {
-    display: flex;
-    gap: 10px;
-    align-items: flex-start;
-    background: #FFF6E0;
-    border: 1px solid #F2C56B;
-    border-radius: 18px;
-    padding: 14px 15px;
-    margin-bottom: 14px;
-    box-shadow: 0 3px 10px rgba(180, 120, 0, 0.08);
-  }
-  .warn-ico {
-    flex: 0 0 auto;
-    width: 24px; height: 24px;
-    border-radius: 50%;
-    background: #E08A00;
-    color: #fff;
-    font-size: 15px;
-    font-weight: 900;
-    line-height: 24px;
-    text-align: center;
-    margin-top: 2px;
-  }
-  .warn p {
-    font-size: 14px;
-    font-weight: 500;
-    color: #5F4300;
-    line-height: 1.6;
-    letter-spacing: -0.01em;
-  }
-  .warn b { font-weight: 800; color: #8A4B00; }
-  .dot-pill {
-    display: inline-block;
-    background: #FFFFFF;
-    border: 1px solid #E7C27A;
-    border-radius: 7px;
-    padding: 0 6px;
-    font-weight: 900;
-    line-height: 1.45;
-    color: #8A4B00;
-  }
+  /* Panels */
+  .panel { display: flex; flex-direction: column; gap: 14px; }
+  .panel-center { flex: 1; justify-content: center; }
+  .panel-top { padding-top: 4px; }
 
-  /* One-touch buttons */
-  .actions { display: grid; gap: 10px; margin-bottom: 18px; }
-  .btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
+  /* Big call-to-action buttons */
+  .cta {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
     width: 100%;
-    min-height: 58px;
-    padding: 14px 18px;
-    border-radius: 18px;
+    padding: 16px 18px;
+    border-radius: 22px;
+    border: none;
     font-family: inherit;
-    font-size: 17px;
-    font-weight: 800;
+    font-weight: 900;
     letter-spacing: -0.02em;
     text-decoration: none;
     cursor: pointer;
-    border: none;
-    transition: transform 0.08s ease, filter 0.15s ease;
+    transition: transform 0.08s ease, opacity 0.15s ease, box-shadow 0.2s ease;
     user-select: none;
   }
-  .btn:active { transform: scale(0.975); }
-  .btn-copy {
-    background: var(--soft);
-    color: var(--ink);
-    border: 1.5px solid #BFD6FA;
+  .cta:active { transform: scale(0.975); }
+  .cta svg { flex: 0 0 auto; }
+  .cta-chrome, .cta-install, .cta-open {
+    background: linear-gradient(135deg, var(--accent-light) 0%, var(--accent) 55%, var(--accent-deep) 100%);
+    color: #fff;
+    box-shadow: 0 10px 22px rgba(37, 99, 235, 0.32);
   }
-  .btn-copy svg { flex: 0 0 auto; }
-  .btn-open {
-    background: linear-gradient(135deg, #3B82F6 0%, #2563EB 55%, #1D4ED8 100%);
-    color: #FFFFFF;
-    box-shadow: 0 8px 18px rgba(37, 99, 235, 0.32);
+  .cta-chrome { min-height: 84px; font-size: 23px; }
+  .cta-install { min-height: 94px; font-size: 23px; border-radius: 26px; }
+  .cta-install:disabled { opacity: 0.5; box-shadow: none; cursor: default; animation: none; }
+  .cta-install.is-ready { opacity: 1; animation: readyPulse 1.7s ease-in-out infinite; }
+  .cta-open { min-height: 60px; font-size: 18px; }
+  @keyframes readyPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.025); }
   }
-  .btn-open .arrow { font-size: 19px; font-weight: 900; line-height: 1; }
+  @media (prefers-reduced-motion: reduce) {
+    .cta-install.is-ready { animation: none; }
+    .cta { transition: none; }
+  }
 
-  /* Step cards */
-  .card {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 22px;
-    padding: 18px 16px 8px;
-    margin-bottom: 14px;
-    box-shadow: 0 4px 14px rgba(30, 58, 95, 0.06);
+  .hint { font-size: 14px; font-weight: 500; color: var(--muted); line-height: 1.55; letter-spacing: -0.01em; text-align: center; }
+  .hint b { font-weight: 800; color: var(--ink); }
+  .status {
+    font-size: 15.5px; font-weight: 800; text-align: center; line-height: 1.5;
+    color: var(--ink); padding: 13px 14px; border-radius: 16px; background: var(--soft);
   }
-  .card-head {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 6px;
+  .status.success { background: #E8F7EC; color: #14532D; }
+
+  .ghost {
+    align-self: center;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    min-height: 46px; padding: 10px 20px; border-radius: 999px;
+    border: 1.5px solid var(--line); background: var(--card); color: var(--muted);
+    font-family: inherit; font-size: 14.5px; font-weight: 700; letter-spacing: -0.01em; cursor: pointer;
+  }
+  .ghost:active { transform: scale(0.97); }
+
+  /* iPhone 2-line card */
+  .ios-card {
+    background: var(--card);
+    border: 1.5px solid var(--line);
+    border-radius: 28px;
+    padding: 8px 18px 6px;
+    box-shadow: 0 8px 24px rgba(30, 58, 95, 0.10);
+  }
+  .ios-row { display: flex; align-items: center; gap: 14px; padding: 20px 2px; }
+  .ios-row + .ios-row { border-top: 1.5px solid var(--step-line); }
+  .ios-num {
+    flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%;
+    background: var(--accent); color: #fff;
+    font-size: 21px; font-weight: 900;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+  }
+  .ios-txt { font-size: 21px; font-weight: 800; line-height: 1.4; letter-spacing: -0.03em; color: var(--ink); }
+  .key {
+    display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    vertical-align: -5px;
+    min-width: 34px; height: 34px; padding: 0 8px;
+    border-radius: 10px; background: var(--soft); border: 1.5px solid var(--line);
+    color: var(--accent-deep); font-size: 17px; font-weight: 900; line-height: 1;
+  }
+  .key svg { display: block; }
+  .key-wide { padding: 0 11px; font-size: 16px; font-weight: 800; letter-spacing: -0.02em; }
+  .hl {
+    font-weight: 900; color: var(--accent-deep);
+    background: linear-gradient(transparent 60%, var(--hl) 60%);
     padding: 0 2px;
   }
-  .plat {
-    font-size: 12.5px;
-    font-weight: 800;
-    color: var(--accent);
-    background: var(--soft);
-    border-radius: 999px;
-    padding: 3px 10px;
-    letter-spacing: -0.01em;
+  .ghost-ios { display: flex; width: fit-content; margin: 2px auto 12px; }
+  .tiny-note { font-size: 12.5px; font-weight: 500; color: var(--muted); text-align: center; line-height: 1.55; letter-spacing: -0.01em; padding: 2px 8px; }
+
+  /* Desktop tab switcher */
+  .tabs { display: flex; background: var(--soft); border-radius: 16px; padding: 4px; gap: 4px; }
+  .tab {
+    flex: 1; min-height: 46px; border: none; border-radius: 12px; background: transparent;
+    font-family: inherit; font-size: 15px; font-weight: 800; letter-spacing: -0.01em;
+    color: var(--muted); cursor: pointer;
   }
-  .card-head h2 {
-    font-size: 17px;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    color: var(--ink);
+  .tab.is-active { background: #fff; color: var(--ink); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.10); }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 22px;
+    padding: 4px 16px; box-shadow: 0 4px 14px rgba(30, 58, 95, 0.06);
   }
   .steps { list-style: none; }
-  .steps li {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    padding: 13px 2px;
-    border-top: 1px solid #EAF0FA;
-  }
+  .steps li { display: flex; align-items: center; gap: 12px; padding: 14px 2px; border-top: 1px solid var(--step-line); }
   .steps li:first-child { border-top: none; }
   .num {
-    flex: 0 0 auto;
-    width: 28px; height: 28px;
-    border-radius: 50%;
-    background: var(--accent);
-    color: #fff;
-    font-size: 14px;
-    font-weight: 800;
-    line-height: 28px;
-    text-align: center;
+    flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%;
+    background: var(--accent); color: #fff; font-size: 15px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
     box-shadow: 0 3px 8px rgba(37, 99, 235, 0.25);
-    margin-top: 1px;
   }
-  .step-txt {
-    font-size: 15px;
-    font-weight: 500;
-    color: #33455F;
-    line-height: 1.6;
-    letter-spacing: -0.01em;
-    padding-top: 1px;
-  }
-  .step-txt b { font-weight: 800; color: var(--ink); }
-  .step-txt .hl {
-    font-weight: 800;
-    color: var(--accent-deep);
-    background: linear-gradient(transparent 62%, #CFE1FF 62%);
-    padding: 0 1px;
-  }
+  .num-alt { background: var(--soft); color: var(--accent-deep); box-shadow: none; }
+  .steps p { font-size: 15px; font-weight: 500; color: var(--body-txt); line-height: 1.6; letter-spacing: -0.01em; }
+  .steps b { font-weight: 800; color: var(--ink); }
   .kbd {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    vertical-align: -4px;
-    margin: 0 2px;
-    width: 26px; height: 26px;
-    background: var(--soft);
-    border: 1px solid #C6DBFB;
-    border-radius: 8px;
-    color: var(--accent);
+    display: inline-flex; align-items: center; justify-content: center; vertical-align: -5px; margin: 0 2px;
+    width: 28px; height: 28px; background: var(--soft); border: 1px solid var(--line); border-radius: 8px; color: var(--accent-deep);
   }
   .kbd svg { display: block; }
-  .alt {
-    display: inline-block;
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--muted);
-    background: #F4F7FC;
-    border-radius: 7px;
-    padding: 1px 7px;
-    margin: 0 1px;
-    vertical-align: 1px;
-  }
+  .actions { display: flex; flex-direction: column; gap: 10px; }
 
   .foot {
-    text-align: center;
-    font-size: 12.5px;
-    font-weight: 500;
-    color: var(--muted);
-    line-height: 1.6;
-    padding: 6px 10px 0;
-    letter-spacing: -0.01em;
+    margin-top: auto; padding: 20px 10px 0;
+    text-align: center; font-size: 12.5px; font-weight: 500; color: var(--muted);
+    line-height: 1.6; letter-spacing: -0.01em;
   }
+  .foot b { font-weight: 800; color: var(--ink); }
 
   /* Toast */
   .toast {
-    position: fixed;
-    left: 50%;
-    bottom: calc(26px + env(safe-area-inset-bottom));
+    position: fixed; left: 50%; bottom: calc(26px + env(safe-area-inset-bottom));
     transform: translate(-50%, 16px);
     max-width: calc(100vw - 40px);
-    background: #1E3A5F;
-    color: #FFFFFF;
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-    padding: 13px 20px;
-    border-radius: 999px;
-    box-shadow: 0 10px 24px rgba(15, 35, 70, 0.30);
-    opacity: 0;
-    pointer-events: none;
+    background: var(--ink); color: #fff;
+    font-size: 14px; font-weight: 700; letter-spacing: -0.01em;
+    padding: 13px 20px; border-radius: 22px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+    opacity: 0; pointer-events: none;
     transition: opacity 0.22s ease, transform 0.22s ease;
-    z-index: 100;
-    text-align: center;
-    white-space: nowrap;
+    z-index: 100; text-align: center; line-height: 1.45;
   }
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
 </style>
 </head>
-<body>
+<body class="mode-loading">
 <main class="wrap">
 
-  <header class="hero">
+  <div class="topbar" id="topbar">
+    <span class="topbar-ico"><img src="pwa-icon-192.png" alt=""></span>
+    <span class="topbar-txt">todaynyam <b>홈 화면에 추가</b></span>
+  </div>
+
+  <header class="hero" id="hero">
     <div class="app-mark" aria-hidden="true">
-      <svg width="52" height="52" viewBox="0 0 64 64" fill="none">
-        <rect x="15" y="6" width="28" height="48" rx="7" stroke="#FFFFFF" stroke-width="3.6"/>
-        <line x1="24" y1="46" x2="34" y2="46" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>
-        <circle cx="46" cy="46" r="13" fill="#FFFFFF"/>
-        <path d="M46 39.5v13M39.5 46h13" stroke="#2563EB" stroke-width="3.6" stroke-linecap="round"/>
+      <svg width="46" height="46" viewBox="0 0 64 64" fill="none">
+        <rect x="18" y="8" width="28" height="48" rx="7" stroke="#FFFFFF" stroke-width="3.6"/>
+        <circle cx="46" cy="46" r="12.5" fill="#FFFFFF"/>
+        <path d="M46 40v12M40 46h12" stroke="#2563EB" stroke-width="3.6" stroke-linecap="round"/>
       </svg>
     </div>
     <span class="badge">홈 화면 바로가기</span>
-    <h1>todaynyam 홈 화면 바로가기 추가</h1>
-    <p class="sub">한 번 추가해 두면, 다음부터는 홈 화면 아이콘 한 번으로 열려요.</p>
+    <h1>todaynyam 홈 화면에 추가</h1>
+    <p class="sub">한 번만 추가해 두면, 다음부터는 홈 화면 아이콘 한 번으로 열려요.</p>
     <div class="url-chip">link.inpock.co.kr/todaynyam</div>
   </header>
 
-  <section class="warn" role="note" aria-label="스레드 인앱 브라우저 안내">
-    <span class="warn-ico" aria-hidden="true">!</span>
-    <p>스레드/인스타 앱 안에서 열렸다면 <b>오른쪽 위 <span class="dot-pill">⋯</span> → 브라우저로 열기(Safari/Chrome)</b>를 먼저 눌러주세요!</p>
-  </section>
-
-  <section class="actions" aria-label="바로가기 실행 버튼">
-    <button class="btn btn-copy" type="button" id="copyBtn">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg>
-      주소 복사하기
-    </button>
-    <a class="btn btn-open" href="https://link.inpock.co.kr/todaynyam">
-      todaynyam 바로 열기 <span class="arrow" aria-hidden="true">→</span>
+  <!-- Android · in-app browser (Threads / Instagram / KakaoTalk ...) -->
+  <section class="panel panel-top" id="panel-android-inapp" hidden>
+    <a class="cta cta-chrome" id="chromeBtn" href="intent://susupapakr.github.io/todaynyam-coupons/shortcut/todaynyam/#Intent;scheme=https;package=com.android.chrome;end">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M18 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"/></svg>
+      Chrome으로 열기
     </a>
+    <p class="hint">안 넘어가면 위 버튼을 눌러주세요.</p>
+    <button class="ghost" type="button" data-copy>주소 복사</button>
   </section>
 
-  <section class="card" aria-label="iPhone Safari에서 추가하는 방법">
-    <div class="card-head">
-      <span class="plat">iPhone</span>
-      <h2>Safari에서 추가하기</h2>
+  <!-- Android · Chrome browser -->
+  <section class="panel panel-center" id="panel-android" hidden>
+    <button class="cta cta-install" id="installBtn" type="button" disabled>
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      홈 화면에 추가하기
+    </button>
+    <p class="status" id="installStatus" role="status" aria-live="polite" hidden></p>
+    <p class="hint" id="installFallback" hidden>자동 설치 창이 안 뜨면 주소창 옆 <b>⋮</b> → <b>홈 화면에 추가</b>를 눌러주세요.</p>
+    <button class="ghost" type="button" data-copy>주소 복사</button>
+  </section>
+
+  <!-- iPhone / iPad -->
+  <section class="panel panel-center" id="panel-ios" hidden>
+    <div class="ios-card" id="iosInApp" hidden>
+      <div class="ios-row">
+        <span class="ios-num">1</span>
+        <p class="ios-txt">오른쪽 <span class="key" aria-label="더보기 메뉴"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2.4"/><circle cx="12" cy="12" r="2.4"/><circle cx="19" cy="12" r="2.4"/></svg></span> 누르기</p>
+      </div>
+      <div class="ios-row">
+        <span class="ios-num">2</span>
+        <p class="ios-txt"><span class="hl">Safari로 열기</span> 탭</p>
+      </div>
+      <button class="ghost ghost-ios" type="button" data-copy>주소 복사</button>
     </div>
-    <ol class="steps">
-      <li>
-        <span class="num">1</span>
-        <p class="step-txt">하단 <b>공유 버튼</b>
-          <span class="kbd" aria-label="공유 아이콘"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M7.5 7.5 12 3l4.5 4.5"/><path d="M6 11v8a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-8"/></svg></span>
-          탭</p>
-      </li>
-      <li>
-        <span class="num">2</span>
-        <p class="step-txt"><span class="hl">홈 화면에 추가</span> 선택</p>
-      </li>
-      <li>
-        <span class="num">3</span>
-        <p class="step-txt">오른쪽 위 <b>추가</b> 누르면 끝!</p>
-      </li>
-    </ol>
-  </section>
-
-  <section class="card" aria-label="Android Chrome에서 추가하는 방법">
-    <div class="card-head">
-      <span class="plat">Android</span>
-      <h2>Chrome에서 추가하기</h2>
+    <div class="ios-card" id="iosSafari" hidden>
+      <div class="ios-row">
+        <span class="ios-num">1</span>
+        <p class="ios-txt">하단 <span class="key key-wide"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M7.5 7.5 12 3l4.5 4.5"/><path d="M6 11v8a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-8"/></svg> 공유</span> 누르기</p>
+      </div>
+      <div class="ios-row">
+        <span class="ios-num">2</span>
+        <p class="ios-txt"><span class="hl">홈 화면에 추가</span> 탭</p>
+      </div>
     </div>
-    <ol class="steps">
-      <li>
-        <span class="num">1</span>
-        <p class="step-txt">오른쪽 위 <b>메뉴</b>
-          <span class="kbd" aria-label="메뉴 아이콘"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="12" cy="19" r="2.2"/></svg></span>
-          탭</p>
-      </li>
-      <li>
-        <span class="num">2</span>
-        <p class="step-txt"><span class="hl">홈 화면에 추가</span> <span class="alt">또는 앱 설치</span> 선택</p>
-      </li>
-      <li>
-        <span class="num">3</span>
-        <p class="step-txt"><b>추가</b> 누르면 끝!</p>
-      </li>
-    </ol>
+    <p class="tiny-note">아이폰은 애플 정책상 자동 설치 창이 없어 2번 탭이 필요해요.</p>
   </section>
 
-  <p class="foot">주소가 기억나지 않을 때도, 위의 <b>주소 복사하기</b>를 누른 뒤 브라우저 주소창에 붙여넣으면 바로 열려요.</p>
+  <!-- Desktop / other -->
+  <section class="panel panel-center" id="panel-other" hidden>
+    <div class="tabs" role="tablist" aria-label="기기 선택">
+      <button class="tab is-active" type="button" role="tab" aria-selected="true" data-tab="android">안드로이드</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-tab="iphone">아이폰</button>
+    </div>
+    <div class="tab-body card" id="tab-android">
+      <ol class="steps">
+        <li><span class="num">1</span><p>스마트폰 <b>Chrome</b>에서 이 페이지 열기</p></li>
+        <li><span class="num">2</span><p>화면 가운데 <span class="hl">홈 화면에 추가하기</span> 버튼 1번 누르기</p></li>
+        <li><span class="num num-alt">+</span><p>버튼이 안 보이면 주소창 옆 <b>⋮</b> → <b>홈 화면에 추가</b></p></li>
+      </ol>
+    </div>
+    <div class="tab-body card" id="tab-iphone" hidden>
+      <ol class="steps">
+        <li><span class="num">1</span><p><b>Safari</b> 하단 <span class="kbd" aria-label="공유"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M7.5 7.5 12 3l4.5 4.5"/><path d="M6 11v8a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-8"/></svg></span> 공유 버튼 누르기</p></li>
+        <li><span class="num">2</span><p><span class="hl">홈 화면에 추가</span> 탭</p></li>
+      </ol>
+    </div>
+    <div class="actions">
+      <a class="cta cta-open" href="https://link.inpock.co.kr/todaynyam">todaynyam 바로 열기 <span aria-hidden="true">→</span></a>
+      <button class="ghost" type="button" data-copy>주소 복사</button>
+    </div>
+  </section>
+
+  <p class="foot">주소가 기억나지 않을 때도 <b>주소 복사</b> 후 브라우저 주소창에 붙여넣으면 바로 열려요.</p>
 
 </main>
 
@@ -384,17 +346,37 @@
 
 <script>
 (function () {
-  var TARGET = 'https://link.inpock.co.kr/todaynyam';
-  var toastEl = document.getElementById('toast');
-  var timer = null;
+  'use strict';
 
+  var TARGET = 'https://link.inpock.co.kr/todaynyam';
+  var INTENT = 'intent://susupapakr.github.io/todaynyam-coupons/shortcut/todaynyam/#Intent;scheme=https;package=com.android.chrome;end';
+  var ua = navigator.userAgent || '';
+
+  var isIOS = /iPhone|iPad|iPod/i.test(ua) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var isAndroid = !isIOS && /Android/i.test(ua);
+  var isInApp = /Instagram|Threads|Barcelona|KAKAOTALK|NAVER|FBAN|FBAV|FB_IAB|Line\/|;\s*wv\)/i.test(ua);
+
+  function $(id) { return document.getElementById(id); }
+
+  var PANELS = ['panel-android-inapp', 'panel-android', 'panel-ios', 'panel-other'];
+  function show(mode, panelId) {
+    document.body.className = 'mode-' + mode;
+    for (var i = 0; i < PANELS.length; i++) {
+      var el = $(PANELS[i]);
+      if (el) el.hidden = PANELS[i] !== panelId;
+    }
+  }
+
+  /* ---------- copy address ---------- */
+  var toastEl = $('toast');
+  var toastTimer = null;
   function showToast(msg) {
     toastEl.textContent = msg;
     toastEl.classList.add('show');
-    if (timer) clearTimeout(timer);
-    timer = setTimeout(function () { toastEl.classList.remove('show'); }, 2400);
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2600);
   }
-
   function legacyCopy(text) {
     var ta = document.createElement('textarea');
     ta.value = text;
@@ -411,18 +393,150 @@
     document.body.removeChild(ta);
     return ok;
   }
-
-  document.getElementById('copyBtn').addEventListener('click', function () {
+  function copyTarget() {
     var done = function (ok) {
-      if (ok) showToast('주소를 복사했어요! 브라우저 주소창에 붙여넣어 열어보세요');
-      else showToast('복사가 안 되면 주소를 길게 눌러 직접 복사해 주세요');
+      showToast(ok ? '주소를 복사했어요! 브라우저 주소창에 붙여넣어 열어보세요'
+                   : '복사가 안 되면 주소를 길게 눌러 직접 복사해 주세요');
     };
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(TARGET).then(function () { done(true); }, function () { done(legacyCopy(TARGET)); });
     } else {
       done(legacyCopy(TARGET));
     }
-  });
+  }
+  var copyBtns = document.querySelectorAll('[data-copy]');
+  for (var c = 0; c < copyBtns.length; c++) copyBtns[c].addEventListener('click', copyTarget);
+
+  /* ---------- service worker (PWA installability) ---------- */
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function () {});
+    });
+  }
+
+  /* ---------- Android in-app browser: auto-jump to Chrome once ---------- */
+  function enterAndroidInApp() {
+    show('android-inapp', 'panel-android-inapp');
+    var KEY = 'tn_chrome_intent_tried_v1_todaynyam';
+    var tried = false;
+    try { tried = sessionStorage.getItem(KEY) === '1'; } catch (e) {}
+    if (!tried) {
+      try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
+      setTimeout(function () { window.location.href = INTENT; }, 300);
+    }
+  }
+
+  /* ---------- Android Chrome: one-tap install via beforeinstallprompt ---------- */
+  function enterAndroidChrome() {
+    show('android', 'panel-android');
+    var btn = $('installBtn');
+    var statusEl = $('installStatus');
+    var fallbackEl = $('installFallback');
+    var deferred = null;
+    var finished = false;
+
+    var standalone = false;
+    try {
+      standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+    } catch (e) {}
+
+    if (standalone) {
+      btn.hidden = true;
+      fallbackEl.hidden = true;
+      statusEl.className = 'status success';
+      statusEl.textContent = '이미 홈 화면에 추가되어 있어요! 홈 화면에서 아이콘을 눌러 열어보세요';
+      statusEl.hidden = false;
+      return;
+    }
+
+    var fallbackTimer = setTimeout(function () {
+      if (!deferred && !finished) fallbackEl.hidden = false;
+    }, 2500);
+
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      deferred = e;
+      btn.disabled = false;
+      btn.classList.add('is-ready');
+      fallbackEl.hidden = true;
+    });
+
+    window.addEventListener('appinstalled', function () {
+      finished = true;
+      deferred = null;
+      clearTimeout(fallbackTimer);
+      btn.hidden = true;
+      fallbackEl.hidden = true;
+      statusEl.className = 'status success';
+      statusEl.textContent = '추가 완료! 홈 화면에서 바로 열어보세요';
+      statusEl.hidden = false;
+    });
+
+    btn.addEventListener('click', function () {
+      if (!deferred) { fallbackEl.hidden = false; return; }
+      var promptEvent = deferred;
+      deferred = null;
+      btn.disabled = true;
+      btn.classList.remove('is-ready');
+      try {
+        promptEvent.prompt();
+      } catch (err) {
+        deferred = promptEvent;
+        btn.disabled = false;
+        btn.classList.add('is-ready');
+        fallbackEl.hidden = false;
+        return;
+      }
+      var choice = promptEvent.userChoice;
+      if (choice && choice.then) {
+        choice.then(function (result) {
+          if (result && result.outcome === 'accepted') {
+            statusEl.className = 'status';
+            statusEl.textContent = '추가하는 중이에요…';
+            statusEl.hidden = false;
+          } else {
+            statusEl.className = 'status';
+            statusEl.textContent = '설치를 취소했어요. 다시 추가하려면 주소창 옆 ⋮ → 홈 화면에 추가';
+            statusEl.hidden = false;
+          }
+        }).catch(function () {});
+      }
+    });
+  }
+
+  /* ---------- Desktop / other: platform tabs ---------- */
+  function enterOther() {
+    show('other', 'panel-other');
+    var tabs = document.querySelectorAll('.tab');
+    for (var i = 0; i < tabs.length; i++) {
+      tabs[i].addEventListener('click', function () {
+        var name = this.getAttribute('data-tab');
+        for (var j = 0; j < tabs.length; j++) {
+          var active = tabs[j] === this;
+          tabs[j].classList.toggle('is-active', active);
+          tabs[j].setAttribute('aria-selected', active ? 'true' : 'false');
+        }
+        $('tab-android').hidden = name !== 'android';
+        $('tab-iphone').hidden = name !== 'iphone';
+      });
+    }
+  }
+
+  /* ---------- choose the screen ---------- */
+  if (isAndroid && isInApp) {
+    enterAndroidInApp();
+  } else if (isAndroid) {
+    enterAndroidChrome();
+  } else if (isIOS) {
+    show('ios', 'panel-ios');
+    if (isInApp) {
+      $('iosInApp').hidden = false;
+    } else {
+      $('iosSafari').hidden = false;
+    }
+  } else {
+    enterOther();
+  }
 })();
 </script>
 </body>
