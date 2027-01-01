@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>susupapa.pick 홈 화면 바로가기 추가</title>
+<meta name="description" content="susupapa.pick을 휴대폰 홈 화면에 바로가기로 추가하는 방법 — iPhone(Safari)과 Android(Chrome) 3단계 안내.">
+<meta name="theme-color" content="#EA580C">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FFFBF4;
+    --soft: #FCEEE3;
+    --ink: #2F2622;
+    --accent: #EA580C;
+    --accent-deep: #C2410C;
+    --card: #FFFFFF;
+    --muted: #7B6A60;
+    --line: #F0E1D2;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Roboto", "Malgun Gothic", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+    word-break: keep-all;
+    padding: 18px 16px calc(44px + env(safe-area-inset-bottom));
+    min-height: 100vh;
+  }
+  .wrap { max-width: 440px; margin: 0 auto; }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(150deg, #F97316 0%, #EA580C 48%, #7C2D12 100%);
+    color: #fff;
+    border-radius: 24px;
+    padding: 26px 20px 22px;
+    text-align: center;
+    box-shadow: 0 12px 28px rgba(124, 45, 18, 0.24);
+    margin-bottom: 14px;
+  }
+  .app-mark {
+    width: 84px; height: 84px;
+    border-radius: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 14px;
+    background: rgba(255,255,255,0.14);
+    border: 1.5px solid rgba(255,255,255,0.34);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.18);
+  }
+  .app-mark svg { display: block; }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    background: rgba(255,255,255,0.20);
+    border: 1px solid rgba(255,255,255,0.28);
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  .hero h1 {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.35;
+  }
+  .hero .sub {
+    font-size: 14px;
+    font-weight: 500;
+    opacity: 0.92;
+    margin-top: 8px;
+  }
+  .url-chip {
+    display: inline-block;
+    margin-top: 14px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0;
+    background: rgba(255,255,255,0.16);
+    border-radius: 999px;
+    padding: 7px 14px;
+    color: #FFFFFF;
+    word-break: break-all;
+  }
+
+  /* Threads in-app browser notice */
+  .warn {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    background: #FFF5DE;
+    border: 1px solid #F0C46B;
+    border-radius: 18px;
+    padding: 14px 15px;
+    margin-bottom: 14px;
+    box-shadow: 0 3px 10px rgba(180, 120, 0, 0.08);
+  }
+  .warn-ico {
+    flex: 0 0 auto;
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    background: #D97706;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 900;
+    line-height: 24px;
+    text-align: center;
+    margin-top: 2px;
+  }
+  .warn p {
+    font-size: 14px;
+    font-weight: 500;
+    color: #5F4300;
+    line-height: 1.6;
+    letter-spacing: -0.01em;
+  }
+  .warn b { font-weight: 800; color: #8A4B00; }
+  .dot-pill {
+    display: inline-block;
+    background: #FFFFFF;
+    border: 1px solid #E7C27A;
+    border-radius: 7px;
+    padding: 0 6px;
+    font-weight: 900;
+    line-height: 1.45;
+    color: #8A4B00;
+  }
+
+  /* One-touch buttons */
+  .actions { display: grid; gap: 10px; margin-bottom: 18px; }
+  .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 58px;
+    padding: 14px 18px;
+    border-radius: 18px;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    transition: transform 0.08s ease, filter 0.15s ease;
+    user-select: none;
+  }
+  .btn:active { transform: scale(0.975); }
+  .btn-copy {
+    background: var(--soft);
+    color: var(--ink);
+    border: 1.5px solid #F3D2B8;
+  }
+  .btn-copy svg { flex: 0 0 auto; color: var(--accent-deep); }
+  .btn-open {
+    background: linear-gradient(135deg, #FB923C 0%, #EA580C 55%, #C2410C 100%);
+    color: #FFFFFF;
+    box-shadow: 0 8px 18px rgba(234, 88, 12, 0.32);
+  }
+  .btn-open .arrow { font-size: 19px; font-weight: 900; line-height: 1; }
+
+  /* Step cards */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 18px 16px 8px;
+    margin-bottom: 14px;
+    box-shadow: 0 4px 14px rgba(124, 45, 18, 0.06);
+  }
+  .card-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+    padding: 0 2px;
+  }
+  .plat {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--accent-deep);
+    background: var(--soft);
+    border-radius: 999px;
+    padding: 3px 10px;
+    letter-spacing: -0.01em;
+  }
+  .card-head h2 {
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .steps { list-style: none; }
+  .steps li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 13px 2px;
+    border-top: 1px solid #F6EDE4;
+  }
+  .steps li:first-child { border-top: none; }
+  .num {
+    flex: 0 0 auto;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 28px;
+    text-align: center;
+    box-shadow: 0 3px 8px rgba(234, 88, 12, 0.25);
+    margin-top: 1px;
+  }
+  .step-txt {
+    font-size: 15px;
+    font-weight: 500;
+    color: #4A3B33;
+    line-height: 1.6;
+    letter-spacing: -0.01em;
+    padding-top: 1px;
+  }
+  .step-txt b { font-weight: 800; color: var(--ink); }
+  .step-txt .hl {
+    font-weight: 800;
+    color: var(--accent-deep);
+    background: linear-gradient(transparent 62%, #FFD9B8 62%);
+    padding: 0 1px;
+  }
+  .kbd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    vertical-align: -4px;
+    margin: 0 2px;
+    width: 26px; height: 26px;
+    background: var(--soft);
+    border: 1px solid #F3D2B8;
+    border-radius: 8px;
+    color: var(--accent);
+  }
+  .kbd svg { display: block; }
+  .alt {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted);
+    background: #F8F2EB;
+    border-radius: 7px;
+    padding: 1px 7px;
+    margin: 0 1px;
+    vertical-align: 1px;
+  }
+
+  .foot {
+    text-align: center;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--muted);
+    line-height: 1.6;
+    padding: 6px 10px 0;
+    letter-spacing: -0.01em;
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(26px + env(safe-area-inset-bottom));
+    transform: translate(-50%, 16px);
+    max-width: calc(100vw - 40px);
+    background: #2F2622;
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    padding: 13px 20px;
+    border-radius: 999px;
+    box-shadow: 0 10px 24px rgba(47, 38, 34, 0.30);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.22s ease, transform 0.22s ease;
+    z-index: 100;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <header class="hero">
+    <div class="app-mark" aria-hidden="true">
+      <svg width="52" height="52" viewBox="0 0 64 64" fill="none">
+        <rect x="15" y="6" width="28" height="48" rx="7" stroke="#FFFFFF" stroke-width="3.6"/>
+        <line x1="24" y1="46" x2="34" y2="46" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>
+        <circle cx="46" cy="46" r="13" fill="#FFFFFF"/>
+        <path d="M46 39.5v13M39.5 46h13" stroke="#EA580C" stroke-width="3.6" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <span class="badge">홈 화면 바로가기</span>
+    <h1>susupapa.pick 홈 화면 바로가기 추가</h1>
+    <p class="sub">한 번 추가해 두면, 다음부터는 홈 화면 아이콘 한 번으로 열려요.</p>
+    <div class="url-chip">link.inpock.co.kr/susupapa.pick</div>
+  </header>
+
+  <section class="warn" role="note" aria-label="스레드 인앱 브라우저 안내">
+    <span class="warn-ico" aria-hidden="true">!</span>
+    <p>스레드/인스타 앱 안에서 열렸다면 <b>오른쪽 위 <span class="dot-pill">⋯</span> → 브라우저로 열기(Safari/Chrome)</b>를 먼저 눌러주세요!</p>
+  </section>
+
+  <section class="actions" aria-label="바로가기 실행 버튼">
+    <button class="btn btn-copy" type="button" id="copyBtn">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg>
+      주소 복사하기
+    </button>
+    <a class="btn btn-open" href="https://link.inpock.co.kr/susupapa.pick">
+      susupapa.pick 바로 열기 <span class="arrow" aria-hidden="true">→</span>
+    </a>
+  </section>
+
+  <section class="card" aria-label="iPhone Safari에서 추가하는 방법">
+    <div class="card-head">
+      <span class="plat">iPhone</span>
+      <h2>Safari에서 추가하기</h2>
+    </div>
+    <ol class="steps">
+      <li>
+        <span class="num">1</span>
+        <p class="step-txt">하단 <b>공유 버튼</b>
+          <span class="kbd" aria-label="공유 아이콘"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M7.5 7.5 12 3l4.5 4.5"/><path d="M6 11v8a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-8"/></svg></span>
+          탭</p>
+      </li>
+      <li>
+        <span class="num">2</span>
+        <p class="step-txt"><span class="hl">홈 화면에 추가</span> 선택</p>
+      </li>
+      <li>
+        <span class="num">3</span>
+        <p class="step-txt">오른쪽 위 <b>추가</b> 누르면 끝!</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="card" aria-label="Android Chrome에서 추가하는 방법">
+    <div class="card-head">
+      <span class="plat">Android</span>
+      <h2>Chrome에서 추가하기</h2>
+    </div>
+    <ol class="steps">
+      <li>
+        <span class="num">1</span>
+        <p class="step-txt">오른쪽 위 <b>메뉴</b>
+          <span class="kbd" aria-label="메뉴 아이콘"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="12" cy="19" r="2.2"/></svg></span>
+          탭</p>
+      </li>
+      <li>
+        <span class="num">2</span>
+        <p class="step-txt"><span class="hl">홈 화면에 추가</span> <span class="alt">또는 앱 설치</span> 선택</p>
+      </li>
+      <li>
+        <span class="num">3</span>
+        <p class="step-txt"><b>추가</b> 누르면 끝!</p>
+      </li>
+    </ol>
+  </section>
+
+  <p class="foot">주소가 기억나지 않을 때도, 위의 <b>주소 복사하기</b>를 누른 뒤 브라우저 주소창에 붙여넣으면 바로 열려요.</p>
+
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  var TARGET = 'https://link.inpock.co.kr/susupapa.pick';
+  var toastEl = document.getElementById('toast');
+  var timer = null;
+
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    if (timer) clearTimeout(timer);
+    timer = setTimeout(function () { toastEl.classList.remove('show'); }, 2400);
+  }
+
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  document.getElementById('copyBtn').addEventListener('click', function () {
+    var done = function (ok) {
+      if (ok) showToast('주소를 복사했어요! 브라우저 주소창에 붙여넣어 열어보세요');
+      else showToast('복사가 안 되면 주소를 길게 눌러 직접 복사해 주세요');
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(TARGET).then(function () { done(true); }, function () { done(legacyCopy(TARGET)); });
+    } else {
+      done(legacyCopy(TARGET));
+    }
+  });
+})();
+</script>
+</body>
+</html>
