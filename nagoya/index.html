@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>나고야·아이치 클룩 할인쿠폰 | todaynyam</title>
+<meta name="description" content="나고야 여행 클룩 할인쿠폰 모음 — 일본 공통 쿠폰 4종 코드를 한 번에 복사하고, 나고야 숙소·입장권·투어·교통패스·렌터카로 바로 이동하세요.">
+<style>
+  :root {
+    --bg: #f4f0e6;
+    --card: #ffffff;
+    --ink: #1c2434;
+    --muted: #6b6252;
+    --accent: #9a7518;
+    --accent-soft: #f3e6c4;
+    --line: #e1d6bd;
+    --ok: #1b8a5a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+    padding: 20px 16px 48px;
+  }
+  .wrap { max-width: 480px; margin: 0 auto; }
+  .header {
+    background: linear-gradient(135deg, #d9b23a, #2a3358);
+    color: #fff;
+    border-radius: 18px;
+    padding: 22px 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 8px 20px rgba(42, 51, 88, 0.24);
+  }
+  .header .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(255,255,255,0.22);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  .header h1 { font-size: 21px; font-weight: 800; letter-spacing: -0.02em; }
+  .header p { font-size: 13px; opacity: 0.92; margin-top: 6px; }
+  .notice-banner {
+    background: #fbf7ec;
+    border: 1px solid #dcc98c;
+    border-radius: 14px;
+    padding: 12px 16px;
+    margin-bottom: 14px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #6a4f0d;
+    line-height: 1.55;
+    text-align: center;
+    letter-spacing: -0.01em;
+    word-break: keep-all;
+    text-wrap: balance;
+    box-shadow: 0 2px 8px rgba(154, 117, 24, 0.10);
+  }
+  .guide {
+    background: var(--card);
+    border: 1px solid #e3d8bf;
+    border-left: 4px solid #9a7518;
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+  .guide-title {
+    font-size: 15px;
+    font-weight: 800;
+    color: #5b4410;
+    letter-spacing: -0.01em;
+    margin-bottom: 6px;
+  }
+  .guide-text {
+    font-size: 13px;
+    color: #6a6250;
+    line-height: 1.6;
+    word-break: keep-all;
+    margin-bottom: 12px;
+  }
+  .guide-text b { color: #5b4410; }
+  .guide-links { display: grid; gap: 8px; }
+  .guide-link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 11px 14px;
+    border-radius: 12px;
+    background: #f7f2e7;
+    border: 1px solid #e4d8bb;
+    color: #54401a;
+    font-size: 13.5px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .guide-link .arrow { color: var(--accent); font-weight: 800; flex-shrink: 0; }
+  .guide-foot {
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.5;
+    word-break: keep-all;
+  }
+  .section-title {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--muted);
+    margin: 0 2px 10px;
+    letter-spacing: -0.01em;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 12px;
+  }
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .title { font-size: 15px; font-weight: 700; color: var(--ink); }
+  .exp {
+    flex-shrink: 0;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 3px 8px;
+    border-radius: 999px;
+  }
+  .desc { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+  .code-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .code {
+    flex: 1;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 14px;
+    font-weight: 700;
+    background: #faf5e8;
+    border: 1px dashed #d8c483;
+    border-radius: 10px;
+    padding: 10px 12px;
+    color: var(--ink);
+    word-break: break-all;
+  }
+  .copy-btn {
+    flex-shrink: 0;
+    min-height: 44px;
+    padding: 0 16px;
+    border: none;
+    border-radius: 10px;
+    background: var(--ink);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .copy-btn.done { background: var(--ok); }
+  .note {
+    font-size: 12px;
+    color: var(--muted);
+    background: #ece4d0;
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-top: 16px;
+  }
+  .back {
+    display: block;
+    text-align: center;
+    margin-top: 16px;
+    padding: 13px;
+    border-radius: 12px;
+    background: #fff;
+    border: 1px solid var(--line);
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <div class="badge">todaynyam · 클룩 제휴 쿠폰</div>
+    <h1>🏯 나고야·아이치 할인쿠폰</h1>
+    <p>원하는 쿠폰 코드를 탭해서 복사한 뒤 클룩 결제창에 붙여 넣어 주세요.</p>
+  </div>
+
+  <div class="notice-banner">todaynyam 채널 제휴·프로모션 쿠폰 모아보기 — 한눈에 확인하고 복사하세요</div>
+
+  <div class="guide">
+    <div class="guide-title">🏯 나고야 여행 준비, 클룩에서 시작하세요</div>
+    <p class="guide-text">나고야는 일본 중부 아이치현 지역이라 클룩 <b>일본 공통 할인쿠폰 4종</b>이 모두 적용돼요. 나고야 숙소·입장권·투어·교통 패스·렌터카를 클룩에서 먼저 둘러본 뒤, 결제 단계에서 아래 코드를 붙여 넣어 주세요.</p>
+    <div class="guide-links">
+      <a class="guide-link" href="https://affiliate.klook.com/redirect?aid=150580&amp;_currency=KRW&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fko%2Fhotels%2Fdetail%2F1287630-the-royal-park-hotel-iconic-nagoya%2F&amp;aff_label1=%EC%9D%BC%EB%B3%B8%20%EB%82%98%EA%B3%A0%EC%95%BC" target="_blank" rel="noopener noreferrer"><span>나고야 숙소 · 더 로열 파크 호텔 아이코닉 나고야</span><span class="arrow">→</span></a>
+      <a class="guide-link" href="https://affiliate.klook.com/redirect?aid=150580&amp;_currency=KRW&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F44688-legoland-japan-nagoya%2F&amp;aff_label1=%EC%9D%BC%EB%B3%B8%20%EB%82%98%EA%B3%A0%EC%95%BC" target="_blank" rel="noopener noreferrer"><span>나고야 입장권·투어 · 레고랜드® 재팬 티켓</span><span class="arrow">→</span></a>
+      <a class="guide-link" href="https://affiliate.klook.com/redirect?aid=150580&amp;_currency=KRW&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F15411-central-japan-international-airport-nagoya%2F&amp;aff_label1=%EC%9D%BC%EB%B3%B8%20%EB%82%98%EA%B3%A0%EC%95%BC" target="_blank" rel="noopener noreferrer"><span>나고야 교통패스 · 메이테츠 공항 특급 열차</span><span class="arrow">→</span></a>
+      <a class="guide-link" href="https://affiliate.klook.com/redirect?aid=150580&amp;_currency=KRW&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fko%2Fcar-rentals%2Fcity%2F71-nagoya-car-rentals%2F&amp;aff_label1=%EC%9D%BC%EB%B3%B8%20%EB%82%98%EA%B3%A0%EC%95%BC" target="_blank" rel="noopener noreferrer"><span>나고야 렌터카 최저가 비교</span><span class="arrow">→</span></a>
+    </div>
+    <div class="guide-foot">나고야 전용 추가 쿠폰 코드는 없고, 일본 공통 쿠폰 4종이 나고야에도 그대로 적용됩니다. 주부국제공항에서 시내까지는 메이테츠 공항 특급 열차가 편하고, 시라카와고·다카야마 당일 투어를 계획한다면 유로카 렌터카 30% 할인(25만 원 이상 결제)도 함께 챙겨 보세요.</div>
+  </div>
+
+  <div class="section-title">나고야에서 쓸 수 있는 일본 공통 쿠폰 4종</div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="title">첫 숙소 예약 5% 할인 (클룩 앱)</div>
+      <div class="exp">상시</div>
+    </div>
+    <div class="desc">클룩 앱에서 숙소를 처음 예약할 때 적용돼요 · 앱 전용</div>
+    <div class="code-row">
+      <div class="code">HOTELONAPP</div>
+      <button class="copy-btn" onclick="copyCode('HOTELONAPP', this)">복사</button>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="title">선택된 투어·액티비티 10% 할인</div>
+      <div class="exp">~27/2/15</div>
+    </div>
+    <div class="desc">지정 투어·액티비티 대상 · 최대 KRW 19,970 할인 · 최소 금액 없음 · 1계정 1회 · 선착순</div>
+    <div class="code-row">
+      <div class="code">TNASPOTLIGHT10OFF</div>
+      <button class="copy-btn" onclick="copyCode('TNASPOTLIGHT10OFF', this)">복사</button>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="title">일본 버스 티켓 5% 할인</div>
+      <div class="exp">~27/1/31</div>
+    </div>
+    <div class="desc">최대 $7 할인 · 최소 금액 없음 · 1계정 5회 · 선착순 마감</div>
+    <div class="code-row">
+      <div class="code">BUSLAUNCH5</div>
+      <button class="copy-btn" onclick="copyCode('BUSLAUNCH5', this)">복사</button>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="title">유로카 렌터카 30% 할인 (최대 9만 원)</div>
+      <div class="exp">~27/1/8</div>
+    </div>
+    <div class="desc">25만 원 이상 결제 시 · 최대 9만 원 · 계정당 1회 · 유로카 ‘지금 결제’ 상품 한정(일본 포함) · 2027-02-28까지 픽업·반납분</div>
+    <div class="code-row">
+      <div class="code">KR30OFFEUROPCAR</div>
+      <button class="copy-btn" onclick="copyCode('KR30OFFEUROPCAR', this)">복사</button>
+    </div>
+  </div>
+
+
+  <div class="note">
+    클룩 쿠폰은 예산 조기 소진 시 별도 고지 없이 종료될 수 있어요. 최종 할인 금액은 결제 페이지 기준으로 확인해 주세요.<br>
+    기준일: 2027-01-01 · 제휴 링크를 통한 예약 시 일정액의 수수료를 제공받습니다.
+  </div>
+
+  <a class="back" href="https://link.inpock.co.kr/todaynyam">← todaynyam 추천템으로 돌아가기</a>
+  <a class="back" href="../">전체 일본 여행 할인쿠폰 보기</a>
+</div>
+<script>
+function copyCode(text, btn) {
+  const done = () => {
+    const old = btn.textContent;
+    btn.textContent = '복사됨';
+    btn.classList.add('done');
+    setTimeout(() => { btn.textContent = old; btn.classList.remove('done'); }, 1500);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done).catch(() => fallback(text, done));
+  } else {
+    fallback(text, done);
+  }
+}
+function fallback(text, done) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  document.body.appendChild(ta);
+  ta.select();
+  document.execCommand('copy');
+  document.body.removeChild(ta);
+  done();
+}
+</script>
+</body>
+</html>
